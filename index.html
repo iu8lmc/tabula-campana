@@ -1,37 +1,77 @@
-<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tabula Capuana • Guida alla lettura</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f6f2e8;color:#28241e;font:18px/1.53 Georgia,serif}header,footer,main{max-width:1450px;margin:auto;padding:20px 4vw}header,.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header,small,label,button,select,input,summary,.bar{font:14px/1.4 system-ui}header,small{letter-spacing:.11em;text-transform:uppercase;color:#903d26}header{border-bottom:1px solid #c9c1ae}main{display:grid;grid-template-columns:46% 50%;gap:4%}aside{position:sticky;top:14px;align-self:start}#frame{height:69vh;overflow:auto;background:#15140f;text-align:center}img{width:100%;height:100%;object-fit:contain;display:block}button,select,input{padding:9px;border:1px solid #a99f89;background:transparent;color:inherit;border-radius:4px;max-width:100%}button,select,summary{cursor:pointer}button:hover,button[aria-pressed=true]{background:#733722;color:white}.bar{margin:12px 0}h1{font-size:clamp(42px,5vw,85px);line-height:1;margin:12px 0;letter-spacing:-.05em;font-weight:400}h2{font-weight:400;font-size:33px;margin:10px 0}p{margin:10px 0 18px}article,details,footer{border-top:1px solid #bcb49f;padding:18px 0}article div{display:grid;grid-template-columns:65px 1fr;border-top:1px solid #ded6c5;padding:9px 0;overflow-wrap:anywhere}b,a,summary{color:#883c25}article b{font:14px system-ui;padding-top:5px}footer{padding:22px 4vw;font-size:16px}summary{font-weight:bold}mark{background:#ffdf91}#list{margin-top:20px}input{width:48%}select{width:49%}aside p,.note{font-size:16px;color:#62584b}article p{border-left:3px solid #aa5739;padding-left:14px} @media(max-width:800px){main{display:block}aside{position:static}#frame{height:54vh}h1{margin-top:25px}}@media print{main{display:block}aside{position:static}.bar,header button{display:none}#frame{height:55vh}article div{break-inside:avoid}}
-</style>
-<header>Capua &nbsp; / &nbsp; Epigrafia etrusca <button onclick="window.print()">Stampa la selezione</button></header>
-<main><aside><div id="frame"><img id="foto" src="tavola.jpg" alt="Tabula Capuana, con cornice rialzata e fasce di iscrizioni sempre più consunte verso il basso"></div>
-<div class="bar"><button id="contr" aria-pressed="false">Alto contrasto</button><label>Zoom <input id="zoom" style="width:105px" type="range" min="1" max="5" step=".25" value="1"></label><button id="reset">Ripristina</button></div>
-<p>Fotografia pubblicata nel 1905 · <a href="tavola.jpg" target="_blank">Apri a piena risoluzione</a><br>Ingrandisci e scorri per seguire le righe da destra a sinistra. Il contrasto agisce solo sulla visualizzazione.</p></aside>
-<section><small>Prima metà del V secolo a.C.</small><h1>Tabula Capuana</h1>
-<p>Tre parole scandiscono il calendario inciso nell’argilla. Cerca <i>apirase</i>, <i>anp[ili]e</i> e <i>acalve</i> all’inizio di tre sezioni successive. Sono gli indizi che permettono di riconoscere aprile, maggio e giugno.</p>
-<details open><summary>Come leggere la trascrizione</summary><p class="note">Il testo in caratteri moderni procede da sinistra a destra. θ, χ e ś distinguono segni etruschi. Le lettere tra parentesi quadre sono integrazioni proposte. I puntini indicano perdite o omissioni. Una parola può proseguire nella riga successiva. Le note italiane riassumono ipotesi di lettura.</p></details>
-<details><summary>Il reperto e il calendario</summary><p>Rinvenuta nel 1898 a Santa Maria Capua Vetere e conservata a Berlino, la tavola misura circa 60 × 50 cm. Le linee orizzontali dividono il testo in fasce. Secondo l’ipotesi di un calendario di dieci mesi, ciascuna fascia prescrive cerimonie per un mese. I nomi degli ultimi mesi si deducono soprattutto dalla successione.</p></details>
-<details><summary>Lessico e gradi di certezza</summary><p><b>ci</b> significa «tre». <b>leθamsul</b> rimanda alla divinità Letham. <b>unialθi</b> è collegato a Uni e forse a un suo luogo di culto. <b>turza</b> può indicare doni. <b>cipen</b> è interpretato come sacerdote. Per <b>vacil</b> sono state proposte sia una libagione sia una funzione di raccordo, come «poi». La scelta cambia il senso di intere frasi.</p></details>
-<div class="bar"><select id="mese" aria-label="Sezione"><option value="">Tutte le sezioni</option></select><input type="search" id="cerca" aria-label="Cerca nel testo etrusco" placeholder="Cerca, es. turza"></div>
-<div class="bar"><button id="segni" aria-pressed="false">Mostra segni etruschi</button><button id="all">Mostra tutto</button></div>
-<p class="note" id="avviso"></p><div id="list"></div></section></main>
-<footer><h2>Fonti e criteri editoriali</h2><p>Edizione divulgativa per revisione. Per le righe 1–31 si è adattata la <a href="https://en.wikipedia.org/w/index.php?title=Tabula_Capuana&oldid=1379584623">trascrizione dei contributori di Wikipedia in inglese</a>, uniformando spazi e capoversi. Le righe 16–17 e 28–30 sono raggruppate. Per le righe 32–60 si presentano solo frammenti scelti, in ordine di lettura. I puntini possono separare passi distanti.</p>
-<p>Per controllare le varianti e i passi omessi si veda L. B. van der Meer, <a href="https://www.studietruschi.org/wp-content/uploads/2021/05/SE77_09.pdf"><i>Some comment on the Tabula Capuana</i></a>, Studi Etruschi 77, in particolare pp. 170–173 per la parte inferiore. Le sintesi italiane seguono questa proposta interpretativa. Altra edizione di riferimento: Mauro Cristofani, <i>Tabula Capuana. Un calendario festivo di età arcaica</i>, Olschki, 1995.</p>
-<p><a href="https://commons.wikimedia.org/wiki/File:Ancient_legends_of_Roman_history_(1905)_(14590929287).jpg">Fotografia storica</a> da Ettore Pais, <i>Ancient Legends of Roman History</i>, 1905, Internet Archive Book Images, senza restrizioni note. Testo e adattamenti sotto licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a>.</p></footer>
-<script src="testo.js"></script><script>
-const nomi=['Marzo?','Aprile','Maggio','Giugno','Luglio?','Agosto?','Settembre?','Ottobre?','Novembre?','Dicembre?'],note=[
-'La parte iniziale è perduta. Il mese si ricava dalla posizione prima di aprile. Alla riga 3 si riconoscono Letham e il numero tre. Resta incerto che cosa si debba contare.',
-'La riga 8 associa aprile a una festa per Letham. Più avanti compare Uni. Alla riga 16 la ripetizione di ci suggerisce due gruppi di tre, forse oggetti rituali e doni.',
-'La formula iniziale riprende quella di aprile. Fra i possibili destinatari figurano Larun, Canuli, Tinia e Aiu. Per Aiu si è proposta un’offerta di prodotti dei campi.',
-'Ritorna Letham. Nella sequenza turza esχaθce si è riconosciuta la consegna di doni. Van der Meer ipotizza che diversi gruppi familiari contribuiscano alle offerte.',
-'Tinun e Sethums potrebbero essere i destinatari della festa. La presenza di cipen fa pensare a un sacerdote. La lettura di vaci come invito a versare una libagione è discussa.',
-'Papui potrebbe indicare agosto. Macvilutule è stato collegato al quinto giorno. La prima riga potrebbe prescrivere di portare doni e forse coppe. Seguono ampie lacune.',
-'Frammenti scelti. Il confronto con tartiria della riga 3 suggerisce come integrare tart[…]. Il significato dell’oggetto rimane incerto.',
-'Frammento iniziale. Il confronto con la formula della riga 8 suggerisce un riferimento al giorno di una festa. Il mese resta ipotetico.',
-'Frammenti scelti. Si intravedono formule già presenti nelle sezioni meglio conservate. La perdita della parte centrale delle righe impedisce di collegare con sicurezza i singoli atti.',
-'Frammenti scelti. Aper­tule ricorre anche a giugno e potrebbe indicare un giorno. Alla fine della tavola è stata ipotizzata una nota sulla scrittura del testo.'];
-const map={a:'𐌀',c:'𐌂',e:'𐌄',v:'𐌅',z:'𐌆',h:'𐌇',θ:'𐌈',i:'𐌉',k:'𐌊',l:'𐌋',m:'𐌌',n:'𐌍',p:'𐌐',ś:'𐌑',r:'𐌓',s:'𐌔',t:'𐌕',u:'𐌖',φ:'𐌘',χ:'𐌙',f:'𐌚'};
-nomi.forEach((n,i)=>mese.add(new Option(n,i)));let gl=false;
-function render(){list.replaceChildren();let q=cerca.value.trim().toLowerCase();avviso.textContent=gl?'Resa alfabetica moderna in caratteri italici antichi, in ordine di lettura da sinistra a destra. Le forme locali e l’aspetto dei segni originali possono differire.':'Dalla riga 32 si riportano frammenti scelti. Cerca anche parti di parola.';
-sezioni.forEach((a,i)=>{if(mese.value!==''&&+mese.value!==i)return;let art=document.createElement('article');art.innerHTML='<small>Sezione '+(i+1)+'</small><h2>'+nomi[i]+'</h2><p>'+note[i]+'</p>';for(let [n,t] of a){if(!t.includes(q))continue;let row=document.createElement('div');row.innerHTML='<b>'+(n==='16'?'16–17':n)+'</b><span></span>';let span=row.lastChild;for(let part of q?t.split(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','g')):[t]){let el=document.createElement(part===q?'mark':'span');el.textContent=gl?[...part].map(c=>map[c]||c).join(''):part;span.append(el)}art.append(row)}if(art.querySelector('div'))list.append(art)});if(!list.children.length)list.textContent='Nessuna corrispondenza. Prova con una parte della parola.'}
-mese.onchange=cerca.oninput=render;segni.onclick=()=>{gl=!gl;segni.setAttribute('aria-pressed',gl);segni.textContent=gl?'Mostra caratteri latini':'Mostra segni etruschi';render()};document.getElementById('all').onclick=()=>{mese.value=cerca.value='';render()};zoom.oninput=()=>foto.style.width=foto.style.height=zoom.value*100+'%';contr.onclick=()=>{foto.style.filter=foto.style.filter?'':'grayscale(1) contrast(1.65) brightness(1.2)';contr.setAttribute('aria-pressed',!!foto.style.filter)};reset.onclick=()=>{zoom.value=1;zoom.oninput();if(foto.style.filter)contr.click()};render()
-</script></html>
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabula Capuana · Testo etrusco e traduzione italiana annotata</title>
+<meta name="description" content="Esplora la Tabula Capuana. Fotografia, trascrizione, proposte di traduzione italiana e note sui passi di tutte e dieci le sezioni, fino alla riga 62.">
+<meta property="og:title" content="Tabula Capuana · Leggere un calendario etrusco">
+<meta property="og:description" content="Confronta l’etrusco con la traduzione italiana annotata e scarica il documento gratuito in PDF.">
+<meta property="og:image" content="https://iu8lmc.github.io/tabula-campana/tavola.jpg">
+<link rel="stylesheet" href="stile.css?v=62">
+<script defer src="testo.js?v=62"></script>
+<script defer src="traduzione.js?v=62"></script>
+<script defer src="lettore.js?v=62"></script>
+</head>
+<body id="inizio">
+<header><a class="brand" href="#inizio">Capua <span>/</span> Epigrafia etrusca</a>
+<nav><a href="#lettura">Leggi</a><a href="#fonti">Fonti</a>
+<button id="print" aria-label="Stampa la selezione"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg><span>Stampa la selezione</span></button></nav>
+</header>
+<main>
+<section id="titolo">
+<div class="epoca">Prima metà del V secolo a.C. &nbsp; · &nbsp; CIE 8682</div>
+<h1>Tabula Capuana</h1>
+<p>Un calendario etrusco inciso nell’argilla. Confronta i passi delle dieci sezioni con la traduzione italiana e scopri quali parole restano da interpretare.</p>
+<div class="documenti">
+<a class="azione" href="Tabula-Capuana.html"><svg viewBox="0 0 24 24"><path d="M12 6C8 3 5 4 2 4v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-3 0-6-1-10 2v14"/></svg>Sfoglia il documento</a>
+<a class="azione pdf" href="Tabula-Capuana.pdf" download="Tabula-Capuana.pdf"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Scarica PDF <span>· 7 pagine</span></a>
+</div>
+</section>
+<aside aria-label="Fotografia della tavola">
+<button id="mobilefoto" aria-expanded="false" aria-controls="fotoBox"><img src="tavola.jpg" alt=""> <span>Esplora la fotografia del 1905</span><strong aria-hidden="true">+</strong></button>
+<div id="fotoBox">
+<div id="frame" tabindex="0" aria-label="Fotografia ingrandibile. Usa i tasti freccia per scorrere."><img id="foto" src="tavola.jpg" alt="La lastra in terracotta con righe di iscrizioni sempre più consunte verso il basso."></div>
+<div class="strumenti">
+<label>Zoom <input id="zoom" type="range" min="1" max="5" step=".25" value="1"></label>
+<button id="contr" aria-pressed="false">Alto contrasto</button>
+<button id="reset">Ripristina</button>
+</div>
+<div class="didascalia">Ettore Pais, 1905 &nbsp; · &nbsp; <a href="tavola.jpg" target="_blank" rel="noopener">Piena risoluzione ↗</a></div>
+<p class="spiega">La scrittura procede a serpentina. Ogni sezione inizia da destra e al cambio di riga si invertono il verso e l’orientamento dei segni.</p>
+</div>
+</aside>
+<section id="lettura" aria-label="Lettura interattiva">
+<details id="guida"><summary>Come leggere l’etrusco e le note</summary>
+<p>In verde trovi i passi etruschi in ordine di lettura, in nero una possibile resa italiana. Le note spiegano le alternative. I numeri indicano le righe della lastra e possono sovrapporsi quando più frasi condividono una riga.</p>
+<p>Le parentesi quadre indicano integrazioni o parole sottintese. I puntini segnalano lacune o omissioni. Il punto interrogativo segnala un dubbio. La barra separa segmenti o indica un cambio di riga.</p>
+<p>Le lettere θ, χ e ś distinguono segni etruschi. Per cercare <i>ziχunce</i> puoi scrivere anche <i>zichunce</i>. Per raggiungere un passo, scrivi il numero di riga da 1 a 62.</p>
+<p>La vista «Trascrizione» conserva una lettura più estesa delle prime 31 righe. Le diverse edizioni possono divergere nella grafia e nella divisione delle parole. Dalla riga 32 si riportano frammenti scelti.</p></details>
+<div class="viste" role="group" aria-label="Modalità di lettura">
+<button id="italiano" aria-pressed="true">Traduzione annotata</button><button id="originale" aria-pressed="false">Trascrizione</button>
+</div>
+<div class="filtri">
+<select id="mese" aria-label="Sezione e righe"><option value="">Tutte le sezioni</option></select>
+<label class="cerca"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="cerca" type="search" aria-label="Cerca parole o righe" placeholder="Parola o n. di riga"></label>
+</div>
+<div class="opzioni">
+<button id="segni" aria-pressed="false">Mostra segni etruschi</button>
+<button id="all">Mostra tutto</button>
+</div>
+<p id="avviso" hidden>Resa moderna in caratteri italici antichi, da sinistra a destra. Le forme locali possono differire dai segni qui visualizzati.</p>
+<p id="risultati" role="status"></p>
+<div id="list"></div>
+<noscript><p>Per la ricerca interattiva occorre JavaScript. Puoi comunque <a href="Tabula-Capuana.html">leggere il documento completo</a>.</p></noscript>
+<a class="su" href="#lettura">↑ Torna ai filtri</a>
+</section>
+</main>
+<footer id="fonti">
+<h2>Fonti e criteri editoriali</h2>
+<p>Questa traduzione parziale segue le 62 righe numerate della tavola. Le proposte italiane riguardano passi scelti. Le fasce inferiori conservano soprattutto frammenti. <a href="Tabula-Capuana.html#p7">Consulta il lessico e i riferimenti del documento</a>.</p>
+<details><summary>Il reperto e il calendario</summary><p>Rinvenuta nel 1898 a Santa Maria Capua Vetere e conservata a Berlino, la tavola misura circa 60 × 50 cm. Le linee orizzontali dividono il testo in dieci fasce. Le date meglio riconoscibili sono <i>apirase</i>, <i>anp[ili]e</i> e <i>acalve</i>, corrispondenti ad aprile, maggio e giugno. La ricostruzione degli altri mesi dipende in gran parte dalla loro posizione.</p></details>
+<details><summary>Lessico e gradi di certezza</summary><p><i>Ci</i> significa «tre». <i>Leθamsul</i> rimanda alla divinità Letham. <i>Unialθi</i> è collegato a Uni e forse a un suo luogo di culto. <i>Turza</i> può indicare doni. <i>Cipen</i> è interpretato come sacerdote. Per <i>vacil</i> si sono proposti, tra gli altri significati, una libagione o un rito.</p></details>
+<details><summary>Edizioni, studi e crediti</summary>
+<p>Numerazione e confronto delle letture da M. Cristofani, <a href="https://www.studietruschi.org/wp-content/uploads/2024/12/CIE-II.2.2_Campania.pdf#page=25">Corpus Inscriptionum Etruscarum, II.2.2, n. 8682</a>. La traduzione segue in particolare L. B. van der Meer, <a href="https://www.studietruschi.org/wp-content/uploads/2021/05/SE77_09.pdf#page=17">Some comment on the Tabula Capuana</a>, pp. 165–173. Per la scrittura si veda <a href="https://irinsubria.uninsubria.it/handle/11383/2195232">D. Cermesoni, 2025</a>.</p>
+<p>Trascrizione adattata dai <a href="https://en.wikipedia.org/w/index.php?title=Tabula_Capuana&amp;oldid=1379584623">contributori di Wikipedia in inglese</a> con spazi e capoversi uniformati e varianti dalle edizioni citate. Testo e adattamenti sotto licenza <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Ancient_legends_of_Roman_history_(1905)_(14590929287).jpg">Fotografia storica</a> da Ettore Pais, <i>Ancient Legends of Roman History</i>, 1905, Internet Archive Book Images, senza restrizioni note.</p></details>
+<a class="su" href="#inizio">↑ Torna all’inizio</a>
+</footer></body></html>

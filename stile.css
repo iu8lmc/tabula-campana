@@ -1,0 +1,106 @@
+:root{--carta:#f8f5ed;--inchiostro:#262824;--verde:#21584e;--terra:#8b3c23;--bordo:#cfcbbb;--sans:system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--inchiostro);background:var(--carta);font:18px/1.5 Georgia,serif}
+header,footer,main{max-width:1480px;margin:auto;padding:0 4vw}
+a{color:var(--verde);text-underline-offset:3px}
+a:hover{color:var(--terra)}
+button,select,input,.azione{font:500 14px/1.35 var(--sans);padding:10px 12px;color:inherit;background:transparent;border:1px solid var(--bordo);border-radius:5px;max-width:100%;min-width:0}
+button,a,summary,select,input[type=range]{cursor:pointer}
+:focus-visible{outline:3px solid #b76137;outline-offset:3px}
+button:hover,.pdf:hover{background:#e8e8de}
+svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+header,nav,.documenti,.azione,.strumenti,.opzioni,.viste,button,.sezione,.cerca,.filtri{display:flex;align-items:center}
+header,nav{justify-content:space-between;font:500 14px/1.4 var(--sans)}
+header{border-bottom:1px solid var(--bordo);padding-block:14px}
+nav{gap:24px}nav a,.brand{text-decoration:none}
+button,.azione{gap:8px;justify-content:center}
+.brand,.epoca,.sezione,.riga{font:600 12px/1.5 var(--sans);text-transform:uppercase;letter-spacing:.13em;color:var(--terra)}
+.brand span{margin:0 8px;color:#b29c88}
+main{display:grid;grid-template-columns:45% minmax(0,1fr);column-gap:4%;padding-block:30px}
+#titolo,#lettura{grid-column:2;min-width:0}
+h1,h2,p{margin:0}
+h1,h2{font-weight:400;line-height:1.06}
+h1{font-size:clamp(42px,5.1vw,80px);letter-spacing:-.05em;margin:8px 0 12px}
+h2{font-size:35px;letter-spacing:-.025em}
+#titolo p{max-width:63ch}
+.documenti{gap:10px;flex-wrap:wrap;margin:20px 0 22px}
+.azione{text-decoration:none;padding:12px 15px;background:var(--verde);color:#fff;border-color:var(--verde);font-weight:600}
+.azione:hover{background:#143f36;color:white}
+.pdf{color:var(--verde);border-color:#94a79c;background:transparent}
+.pdf:hover{color:var(--verde)}
+.pdf span{font-size:13px;font-weight:400}
+aside{grid-column:1;grid-row:1/3;align-self:start;position:sticky;top:15px;min-width:0}
+#frame{height:min(71vh,53vw);overflow:auto;background:#11100c;border-radius:4px;overscroll-behavior:contain}
+#foto{display:block;width:100%;height:100%;object-fit:contain}
+#foto.contrasto{filter:grayscale(1) contrast(1.65) brightness(1.2)}
+.strumenti{justify-content:space-between;gap:7px;flex-wrap:wrap;margin:12px 0 14px}
+.strumenti label{font:14px var(--sans);display:flex;align-items:center;gap:12px;flex:1}
+#zoom{width:100%;min-width:72px;margin:0;padding:0;accent-color:var(--verde)}
+.strumenti button{padding:9px}
+.didascalia,.spiega,#avviso,#risultati,.passo .nota,.rimando,details p,.su{font:14px/1.5 var(--sans);color:#58594f}
+.spiega{max-width:70ch;margin:5px 0}
+#mobilefoto{display:none}
+#lettura{scroll-margin:12px}
+details{border-top:1px solid var(--bordo);padding:13px 0}
+summary{font:600 14px/1.5 var(--sans);color:var(--terra)}
+details p,footer p{margin:10px 0}
+.viste{margin:6px 0 14px;border-bottom:1px solid var(--bordo);gap:22px}
+.viste button,.opzioni button{border:0;border-radius:0;padding:9px 0;background:none}
+.viste button{font-size:16px;font-weight:600;color:#636458;border-bottom:3px solid transparent;margin-bottom:-1px}
+.viste button[aria-pressed=true]{color:var(--verde);border-bottom-color:currentColor}
+.filtri{gap:10px}
+.filtri>*{flex:1;width:0;min-width:0}
+.cerca,select{height:44px;background:#fffdf7;border:1px solid #bdbcae;border-radius:5px}
+.cerca{padding-left:12px;color:#646b63}
+.cerca input{width:100%;border:0;color:#282b26}
+.opzioni{justify-content:space-between;gap:8px;margin:3px 0}
+.opzioni button{color:var(--verde);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.opzioni button:hover,.viste button:hover{color:var(--terra)}
+#contr[aria-pressed=true]{background:var(--verde);color:white}
+#avviso{padding:10px 0}#risultati{font-size:13px}
+article{margin:25px 0 36px}
+.sezione{justify-content:space-between;margin-bottom:6px}
+.rimando{letter-spacing:normal;text-transform:none;font-size:13px;color:var(--verde)}
+article h2{margin-bottom:16px}
+.passo{padding:18px 0;border-top:1px solid var(--bordo);display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;overflow-wrap:anywhere}
+.riga{letter-spacing:.025em;font-size:14px;padding-top:2px}
+.etrusco{color:var(--verde);font-style:italic;line-height:1.45}
+.caratteri .etrusco{font:19px/1.55 'Segoe UI Historic','Noto Sans Old Italic',sans-serif}
+.resa{margin-top:7px;font-size:19px;line-height:1.45}
+.passo .nota{margin-top:8px}
+mark{background:#ffe096;color:#2f2d13}
+.su{color:var(--verde)}
+footer{border-top:1px solid var(--bordo);padding-block:30px 60px;font-size:17px}
+footer>*{max-width:78ch}
+footer .su{display:inline-block;margin-top:12px}
+@media(max-width:1020px){
+  .documenti{gap:7px}.azione{padding:10px;font-size:13px}.pdf span{display:none}
+  .strumenti label{flex-basis:100%}.strumenti button{flex-grow:1}.spiega{font-size:13px}
+  .filtri select,.filtri input{padding:8px;font-size:14px}
+}
+@media(max-width:800px){
+  header,main,footer{padding-inline:5%}header{padding-block:13px}.brand{font-size:10px;letter-spacing:.07em}.brand span{margin:0 4px}
+  nav{gap:12px;font-size:13px}#print span,nav a:first-child{display:none}#print{padding:7px}
+  main{display:block;padding-block:22px}#titolo p{font-size:17px}.epoca{font-size:11px}
+  h1{font-size:clamp(38px,11vw,57px)}h2{font-size:31px}
+  .documenti{margin:16px 0 18px}.azione{padding:10px 11px;gap:6px}
+  aside{position:static;margin-bottom:8px}
+  #mobilefoto{display:flex;justify-content:flex-start;border:0;border-top:1px solid var(--bordo);border-radius:0;width:100%;color:var(--verde);padding:10px 0;gap:12px;font-weight:600}
+  #mobilefoto strong{margin-left:auto;font-size:21px;font-weight:400}
+  #mobilefoto img{width:38px;height:47px;object-fit:cover;border-radius:2px}
+  #mobilefoto[aria-expanded=false]+#fotoBox{display:none}
+  #frame{height:min(66vh,106vw)}.spiega{margin-bottom:17px}
+  .filtri select,.filtri input{font-size:16px}
+  .filtri{flex-wrap:wrap;gap:8px}.filtri>*{flex-basis:220px}
+  .viste{gap:17px}.viste button{font-size:15px}
+  .passo{grid-template-columns:44px minmax(0,1fr);gap:8px}.riga{font-size:13px}
+  .resa{font-size:18px}.passo .nota{font-size:14px}
+}
+@media(max-width:360px){.azione{font-size:12px;padding:10px 7px}.viste button{font-size:13px}.opzioni button{font-size:13px}.brand{max-width:154px}}
+@media print{
+  @page{size:A4;margin:16mm}
+  body{background:white;line-height:1.25}header,aside,.documenti,.viste,.filtri,.opzioni,details,.su,.rimando,#titolo p,#avviso,footer{display:none!important}
+  main{display:block;padding:0}h1{font-size:26pt}h2{font-size:18pt}
+  .passo{break-inside:avoid;padding:9px 0}.sezione,h2{break-after:avoid}
+  .resa,.etrusco{font-size:12pt}.passo .nota{font-size:10pt}article{margin:13px 0}
+}
