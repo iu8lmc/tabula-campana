@@ -38,6 +38,28 @@
   .controlli button{border:1px solid var(--verde);background:var(--carta);color:var(--verde2);border-radius:999px;padding:8px 16px;font-size:.92rem}
   .controlli button:hover,.controlli button.on{background:var(--verde);color:#fff}
   .controlli .sep{flex:1}
+  /* slider delle posizioni */
+  .percorso{background:#efe8d6;border-top:1px solid var(--linea);padding:14px 16px 12px}
+  .percorso-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .percorso-head strong{color:var(--verde2);font-size:1.08rem;font-weight:bold}
+  .percorso-head .hint{color:#6d5f4c;font-style:italic;font-size:.92rem}
+  #btn-play{border:1px solid var(--terra);background:var(--terra);color:#fff;border-radius:999px;padding:8px 18px;font-size:.95rem}
+  #btn-play:hover{background:#74301b}
+  .slider-riga{display:flex;align-items:center;gap:10px;margin-top:10px}
+  .slider-riga .freccia{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--verde);background:var(--carta);color:var(--verde2);font-size:1.35rem;line-height:1;padding:0}
+  .slider-riga .freccia:hover{background:var(--verde);color:#fff}
+  #pos-slider{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:8px;border-radius:999px;background:linear-gradient(90deg,var(--verde),var(--oro),var(--terra));outline-offset:6px;cursor:pointer}
+  #pos-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:30px;height:30px;border-radius:50%;background:var(--terra);border:3px solid #f8f5ed;box-shadow:0 2px 8px rgba(60,40,20,.45);cursor:grab}
+  #pos-slider::-webkit-slider-thumb:active{cursor:grabbing}
+  #pos-slider::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--terra);border:3px solid #f8f5ed;box-shadow:0 2px 8px rgba(60,40,20,.45);cursor:grab}
+  .tappe{display:flex;margin:6px 52px 0}
+  .tappe button{flex:1;min-width:0;background:none;border:0;padding:4px 1px;font-size:.8rem;color:#6d5f4c;text-align:center;min-height:28px}
+  .tappe button::before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:#b7a67f;margin:0 auto 3px}
+  .tappe button.on{color:var(--terra);font-weight:bold}
+  .tappe button.on::before{background:var(--terra);width:9px;height:9px}
+  .pos-caption{margin:8px 2px 2px;font-size:1rem}
+  .pos-caption strong{color:var(--verde2)}
+  @media(max-width:560px){.tappe{margin:6px 4px 0}.tappe button{font-size:.66rem}.percorso{padding:12px 12px 10px}.slider-riga .freccia{width:38px;height:38px}}
   /* info + parts */
   .sotto{display:grid;grid-template-columns:300px 1fr;gap:22px;margin:24px 0 8px}
   @media(max-width:760px){.sotto{grid-template-columns:1fr}#scena{height:56vh;min-height:360px}.etichetta{font-size:.72rem;padding:4px 9px 4px 7px}.aiuto{font-size:.75rem}}
@@ -64,6 +86,40 @@
   .riquadro h3{margin:0 0 8px;color:var(--verde);font-weight:normal;font-size:1.25rem}
   .riquadro p,.riquadro li{font-size:.99rem}
   .riquadro ul{margin:6px 0;padding-left:20px}
+  .numeri{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin:20px 0 0;border:1px solid var(--linea);background:#fffdf6}
+  .numeri div{padding:14px 10px;text-align:center;border-left:1px solid var(--linea)}
+  .numeri div:first-child{border-left:0}
+  .numeri b{display:block;font-size:1.55rem;color:var(--terra);font-weight:normal;line-height:1.1}
+  .numeri span{font-size:.82rem;color:#6d5f4c}
+  @media(max-width:760px){.numeri{grid-template-columns:repeat(3,1fr)}.numeri div:nth-child(4){border-left:0}.numeri div:nth-child(n+4){border-top:1px solid var(--linea)}}
+  .nota-modo{display:none;padding:11px 16px;background:#fbf0e6;border-top:1px solid var(--linea);font-size:.95rem}
+  .nota-modo.show{display:block}
+  .nota-modo .dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px 0 14px;vertical-align:-1px}
+  .nota-modo .dot:first-child{margin-left:0}
+  .strati{border:1px solid var(--linea)}
+  .strato{display:grid;grid-template-columns:170px 1fr;gap:0;border-bottom:1px solid var(--linea)}
+  .strato:last-child{border-bottom:0}
+  .strato .quando{padding:13px 16px;font-weight:bold;color:#fff;font-size:.98rem}
+  .strato .cosa{padding:13px 16px;background:#fffdf6}
+  .strato .cosa p{margin:0;font-size:.98rem}
+  @media(max-width:560px){.strato{grid-template-columns:1fr}.strato .quando{padding:8px 16px}}
+  .schede{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:900px){.schede{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.schede{grid-template-columns:1fr}}
+  .carta{border:1px solid var(--linea);background:#fffdf6;padding:18px 20px}
+  .carta h3{margin:0 0 6px;color:var(--verde);font-weight:normal;font-size:1.18rem}
+  .carta .ruolo{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin:0 0 8px}
+  .carta p{margin:0;font-size:.97rem}
+  .carta .verifica{margin-top:10px;padding-top:9px;border-top:1px dashed var(--linea);font-style:italic;color:#55483a;font-size:.93rem}
+  .glossario{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;margin:0}
+  @media(max-width:700px){.glossario{grid-template-columns:1fr}}
+  .glossario div{padding:11px 0;border-bottom:1px solid var(--linea)}
+  .glossario dt{font-weight:bold;color:var(--verde2);font-size:1.05rem}
+  .glossario dd{margin:2px 0 0;font-size:.97rem}
+  .fonti{list-style:none;margin:0;padding:0}
+  .fonti li{padding:13px 0;border-bottom:1px solid var(--linea)}
+  .fonti a{color:var(--verde);font-size:1.06rem}
+  .fonti p{margin:2px 0 0;color:#55483a;font-size:.95rem}
   footer{margin-top:44px;border-top:3px double var(--verde);padding:22px 0 40px;font-size:.95rem;color:#55483a}
   footer strong{color:var(--verde2)}
 </style>
@@ -83,12 +139,35 @@
   <div class="avviso"><strong data-it="Ricostruzione ipotetica." data-en="Hypothetical reconstruction."></strong>
     <span data-it=" Il modello segue le fonti scritte — Fiorelli (1867), Koch (1907), Sampaolo (Acme, 2011), Regione Campania — non una pianta scavata e misurata. Forme, proporzioni e colori sono una proposta ragionata, non una certezza." data-en=" The model follows the written sources — Fiorelli (1867), Koch (1907), Sampaolo (Acme, 2011), Regione Campania — not an excavated, measured plan. Shapes, proportions and colours are a reasoned proposal, not a certainty."></span>
   </div>
+  <div class="numeri">
+    <div><b>12</b><span data-it="scalini della gradinata (Koch)" data-en="steps of the stair (Koch)"></span></div>
+    <div><b>2</b><span data-it="sfingi «magnifiche» (Fiorelli)" data-en="“magnificent” sphinxes (Fiorelli)"></span></div>
+    <div><b>100–200+</b><span data-it="Matres in tufo, secondo le fonti" data-en="tuff Matres, depending on the source"></span></div>
+    <div><b>5,28 m</b><span data-it="profondità del bothros a nord" data-en="depth of the bothros to the north"></span></div>
+    <div><b>−3,00 m</b><span data-it="quota delle iovila del 2008" data-en="depth of the 2008 iovila"></span></div>
+    <div><b>VII sec. a.C.</b><span data-it="origini del santuario" data-en="origins of the sanctuary"></span></div>
+  </div>
 </header>
 
 <div class="stage">
   <div id="scena">
-    <div class="aiuto" data-it="Trascina per ruotare · pizzica o rotella per zoomare · tocca un'etichetta" data-en="Drag to rotate · pinch or scroll to zoom · tap a label"></div>
+    <div class="aiuto" data-it="Usa lo slider qui sotto per cambiare posizione · trascina per ruotare · tocca un'etichetta" data-en="Use the slider below to change position · drag to rotate · tap a label"></div>
     <div class="errore" id="errore"></div>
+  </div>
+  <div class="percorso">
+    <div class="percorso-head">
+      <div><strong data-it="Scorri le posizioni" data-en="Scroll through the viewpoints"></strong>
+      <span class="hint" data-it="— trascina lo slider (o usa la rotella) e il tempio ruota da una posizione all'altra" data-en="— drag the slider (or use the mouse wheel) and the temple turns from one viewpoint to the next"></span></div>
+      <button id="btn-play" type="button"></button>
+    </div>
+    <div class="slider-riga">
+      <button class="freccia" id="pos-prev" type="button" aria-label="Posizione precedente / Previous viewpoint">‹</button>
+      <input id="pos-slider" type="range" min="0" max="700" step="1" value="100"
+             aria-label="Posizione della camera intorno al tempio / Camera position around the temple">
+      <button class="freccia" id="pos-next" type="button" aria-label="Posizione successiva / Next viewpoint">›</button>
+    </div>
+    <div class="tappe" id="tappe"></div>
+    <p class="pos-caption"><strong id="pos-nome"></strong> <span id="pos-desc"></span></p>
   </div>
   <div class="controlli">
     <button data-vista="fronte" data-it="Fronte" data-en="Front"></button>
@@ -98,7 +177,11 @@
     <span class="sep"></span>
     <button id="btn-ruota" data-it="Rotazione automatica" data-en="Auto-rotate"></button>
     <button id="btn-tramonto" data-it="Tramonto" data-en="Sunset"></button>
+    <button id="btn-proc" class="on" data-it="Processione" data-en="Procession"></button>
+    <button id="btn-sotto" data-it="Sotto terra" data-en="Underground"></button>
+    <button id="btn-certezza" data-it="Grado di certezza" data-en="Degree of certainty"></button>
   </div>
+  <div class="nota-modo" id="nota-modo"></div>
 </div>
 
 <div class="sotto">
@@ -115,12 +198,21 @@
     <li><div class="anno">1845</div><div>
       <h3 data-it="La scoperta — e il riseppellimento" data-en="The discovery — and the reburial"></h3>
       <p data-it="Carlo Patturelli, lavorando nel suo terreno lungo la Via Appia in località Petrara, trova la base del tempio sannitico con due magnifiche sfingi e moltissime terrecotte. Per paura di perdere la proprietà ricopre tutto. Fiorelli lo scrive chiaro nel 1867: non ne resta che «questa sola e incompiuta notizia»." data-en="Carlo Patturelli, working his land along the Via Appia at Petrara, finds the base of the Samnite temple with two magnificent sphinxes and a great many terracottas. Fearing he would lose the property, he covers everything over again. Fiorelli states it plainly in 1867: nothing remains but “this sole and incomplete notice”."></p></div></li>
+    <li><div class="anno">1847</div><div>
+      <h3 data-it="«Uno scavo di venti palmi»" data-en="“An excavation twenty palms deep”"></h3>
+      <p data-it="L’ispettore delle Antichità Sideri scrive all’Avellino, direttore del Real Museo Borbonico: non si scava venti palmi per migliorare un podere, e c’è perfino una buca a guisa di pozzo per scavare in orizzontale «per solo scopo di rinvenire oggetti antichi». Il 24 settembre 1847 il sindaco di Curti, Pasquale Ventrone, descrive i luoghi. Già allora si capiva tutto." data-en="The antiquities inspector Sideri writes to Avellino, director of the Real Museo Borbonico: nobody digs twenty palms deep to improve a farm, and there is even a well-like pit for digging horizontally “for the sole purpose of finding antiquities”. On 24 September 1847 the mayor of Curti, Pasquale Ventrone, describes the site. It was already clear to everyone."></p></div></li>
     <li><div class="anno">1845 →</div><div>
       <h3 data-it="La demolizione e la casina" data-en="The demolition and the little house"></h3>
       <p data-it="L'altare non fu solo ricoperto: fu demolito dallo scopritore, e con i suoi blocchi fu edificata una «casina» poco distante e muri intorno alle terre (Sampaolo, Acme 2011). Il tempio diventò una casa di campagna." data-en="The altar was not merely covered over: it was demolished by its discoverer, and its blocks were used to build a small farmhouse (“casina”) nearby and walls around the fields (Sampaolo, Acme 2011). The temple became a country house."></p></div></li>
     <li><div class="anno">1873–76</div><div>
       <h3 data-it="La riscoperta" data-en="The rediscovery"></h3>
       <p data-it="Nel 1873 il sito viene riscoperto con intento di vendita antiquaria; nel 1874 nasce il Museo Provinciale Campano, che trattiene in loco gran parte dei materiali. Nel 1875–76 si scava di nuovo nel sito del tempio distrutto e si recuperano terrecotte, statue di madri e sfingi, monete. I blocchi superstiti sono oggi al Museo Campano di Capua." data-en="In 1873 the site was rediscovered with a view to selling the finds; in 1874 the Museo Provinciale Campano was founded and kept most of the material locally. In 1875–76 the site of the destroyed temple was dug again, recovering terracottas, mother statues and sphinxes, and coins. The surviving blocks are now in the Museo Campano in Capua."></p></div></li>
+    <li><div class="anno">1889–1974</div><div>
+      <h3 data-it="Il fondo cambia mano, poi viene lottizzato" data-en="The estate changes hands, then is parcelled out"></h3>
+      <p data-it="Nel 1889 il fondo è venduto a Carlo Auriemma; nel 1974 passa a Raffaele Orsi, che lo lottizza. Il santuario finisce sotto lotti e proprietà diverse — Mannella, Smeragliuolo, Iannotta, Delle Femmine, Sbordone Isonzo, Siviero nella planimetria catastale pubblicata da Sampaolo — ed è anche per questo che ricucire la pianta antica con la mappa moderna è così difficile." data-en="In 1889 the estate was sold to Carlo Auriemma; in 1974 it passed to Raffaele Orsi, who parcelled it out. The sanctuary ended up beneath different lots and owners — Mannella, Smeragliuolo, Iannotta, Delle Femmine, Sbordone Isonzo, Siviero in the cadastral plan published by Sampaolo — one reason why stitching the ancient plan to the modern map is so hard."></p></div></li>
+    <li><div class="anno">Anni ’90 · 2008</div><div>
+      <h3 data-it="Il santuario ritrovato — e le iovila capovolte" data-en="The sanctuary found again — and the upside-down iovila"></h3>
+      <p data-it="Negli anni Novanta (saggi 1995) l’area del santuario viene nuovamente identificata. Nel 2008, a tre metri di profondità, emergono un altare in tufo e due iovila capovolte: una di Pakius, una di Calavio e i fratelli, con le ferie minnarie e il nome del meddix Tr. Blossio. Il santuario, sotto terra, c’è ancora." data-en="In the 1990s (trial trenches in 1995) the sanctuary area was identified again. In 2008, three metres down, a tuff altar and two upside-down iovila emerged: one of Pakius, one of Calavius and his brothers, mentioning the minnarian festivals and the meddix Tr. Blossius. Underground, the sanctuary is still there."></p></div></li>
     <li><div class="anno">V sec. a.C.</div><div>
       <h3 data-it="Un secondo tempio, più antico, a nord" data-en="A second, older temple to the north"></h3>
       <p data-it="A nord del podio corre una linea di grandi massi di tufo orientata nord-ovest / sud-est: per Cerchiai, il basamento di un tempio del V secolo a.C. Vicino, un capitello ionico e un pozzo sacro (bothros) profondo 5,28 metri con vasi a figure rosse. Sotto Fondo Patturelli non c'è un tempio solo: c'è un santuario a strati." data-en="North of the podium runs a line of great tuff blocks oriented north-west / south-east: for Cerchiai, the base of a 5th-century BC temple. Nearby, an Ionic capital and a sacred well (bothros) 5.28 metres deep with red-figure vases. Beneath Fondo Patturelli there is not one temple: there is a layered sanctuary."></p></div></li>
@@ -128,6 +220,70 @@
       <h3 data-it="Le Corti, sulla Via Appia" data-en="Le Corti, on the Via Appia"></h3>
       <p data-it="Oggi sul posto sorge il centro commerciale Le Corti, Via Nazionale Appia 81 a Curti, inaugurato nel dicembre 2020, a circa 110 metri dalle Carceri Vecchie. Se l'edificio insista sull'area del santuario o solo ai suoi margini va verificato incrociando la planimetria catastale degli scavi con la mappa moderna: è il lavoro in corso di Capua Antiqua." data-en="Today the Le Corti shopping centre stands on the spot, Via Nazionale Appia 81 in Curti, opened in December 2020, about 110 metres from the Carceri Vecchie. Whether the building sits over the sanctuary area or only at its edge must be checked by overlaying the cadastral excavation plan on the modern map: that is Capua Antiqua's work in progress."></p></div></li>
   </ol>
+</section>
+
+
+<section>
+  <h2 data-it="Il santuario a strati" data-en="The sanctuary in layers"></h2>
+  <p style="max-width:800px;margin:0 0 16px" data-it="Fondo Patturelli non è un monumento solo: è una pila di secoli. Ogni strato ha lasciato qualcosa — e ogni strato è stato disturbato da quello sopra. La profondità è schematica, non in scala." data-en="Fondo Patturelli is not a single monument: it is a stack of centuries. Each layer left something behind — and each layer was disturbed by the one above. Depths are schematic, not to scale."></p>
+  <div class="strati">
+    <div class="strato"><div class="quando" style="background:#8b3c23" data-it="Oggi · superficie" data-en="Today · surface"></div><div class="cosa"><p data-it="Le Corti sulla Via Nazionale Appia, le Carceri Vecchie di fronte, più avanti la Conocchia. In superficie, del santuario non resta nulla di visibile." data-en="Le Corti on the Via Nazionale Appia, the Carceri Vecchie opposite, the Conocchia further on. On the surface, nothing of the sanctuary remains visible."></p></div></div>
+    <div class="strato"><div class="quando" style="background:#a85a35" data-it="1845–1876 · la distruzione" data-en="1845–1876 · the destruction"></div><div class="cosa"><p data-it="Scoperta, riseppellimento, demolizione: blocchi nella casina e nei muri, materiali nei fossi, poi la corsa antiquaria del 1873 e il salvataggio del Museo Campano (1874)." data-en="Discovery, reburial, demolition: blocks into the farmhouse and field walls, finds into the ditches, then the antiquarian rush of 1873 and the rescue by the Museo Campano (1874)."></p></div></div>
+    <div class="strato"><div class="quando" style="background:#b98a3e" data-it="Fine II – I sec. a.C. · il podio" data-en="Late 2nd–1st c. BC · the podium"></div><div class="cosa"><p data-it="L’altare monumentale in tufo grigio: dodici scalini, sfingi alate, baldacchino. Le Matres in tufo sono in gran parte di quest’epoca (II–I secolo secondo il Museo Campano)." data-en="The monumental altar in grey tuff: twelve steps, winged sphinxes, canopy. The tuff Matres largely belong to this age (2nd–1st century, per the Museo Campano)."></p></div></div>
+    <div class="strato"><div class="quando" style="background:#7d7a4a" data-it="IV–III sec. a.C. · le iovila" data-en="4th–3rd c. BC · the iovila"></div><div class="cosa"><p data-it="Le famiglie capuane dedicano stele osche nel bosco sacro, il luco. Nel 2008 due iovila sono state ritrovate capovolte a −3,00 metri, accanto a un altare in tufo." data-en="Capuan families dedicate Oscan stelae in the sacred grove, the luco. In 2008 two iovila were found upside down at −3.00 metres, beside a tuff altar."></p></div></div>
+    <div class="strato"><div class="quando" style="background:#21584e" data-it="V sec. a.C. · il tempio a nord" data-en="5th c. BC · the northern temple"></div><div class="cosa"><p data-it="La linea di grandi massi orientata nord-ovest / sud-est — per Cerchiai il basamento di un tempio — con capitello ionico e bothros profondo 5,28 metri con vasi a figure rosse." data-en="The line of great blocks oriented north-west / south-east — for Cerchiai, a temple base — with an Ionic capital and a bothros 5.28 metres deep holding red-figure vases."></p></div></div>
+    <div class="strato"><div class="quando" style="background:#173f37" data-it="VII–VI sec. a.C. · le origini" data-en="7th–6th c. BC · the origins"></div><div class="cosa"><p data-it="Terrecotte architettoniche e votive del VI secolo, antefisse con figure femminili: edifici sacri esistevano già in età arcaica, ottanta metri a est delle mura e duecento a sud della porta del Ponte di San Prisco (Sampaolo)." data-en="Architectural and votive terracottas of the 6th century, antefixes with female figures: sacred buildings already stood here in the Archaic age, eighty metres east of the walls and two hundred south of the Ponte di San Prisco gate (Sampaolo)."></p></div></div>
+  </div>
+</section>
+
+<section>
+  <h2 data-it="Dove sono finite le sfingi?" data-en="Where did the sphinxes go?"></h2>
+  <p style="max-width:800px;margin:0 0 16px" data-it="Fiorelli le chiama «due magnifiche sfingi». Nel 1875–76, scavando nel sito del tempio distrutto, si recuperarono anche «sfingi». Da allora, il filo si perde. Tre piste, nessuna chiusa:" data-en="Fiorelli calls them “two magnificent sphinxes”. In 1875–76, digging the site of the destroyed temple, “sphinxes” were recovered too. After that, the trail goes cold. Three leads, none of them closed:"></p>
+  <div class="schede">
+    <div class="carta"><p class="ruolo" data-it="Pista 1" data-en="Lead 1"></p><h3 data-it="Al Museo Campano" data-en="In the Museo Campano"></h3>
+      <p data-it="I blocchi superstiti dell’altare sono al Museo Campano di Capua, e Koch ricostruì l’edificio proprio dai resoconti e da quei blocchi. Le sfingi potrebbero essere lì, in deposito o non riconosciute come «quelle» di Fiorelli." data-en="The surviving blocks of the altar are in the Museo Campano in Capua, and Koch rebuilt the building from the reports and those very blocks. The sphinxes may be there, in storage or unrecognised as Fiorelli’s pair."></p>
+      <p class="verifica" data-it="Da verificare: inventari e depositi del museo, fotografie storiche delle sale delle Matres." data-en="To check: museum inventories and stores, historic photographs of the Matres halls."></p></div>
+    <div class="carta"><p class="ruolo" data-it="Pista 2" data-en="Lead 2"></p><h3 data-it="Disperse all’estero" data-en="Dispersed abroad"></h3>
+      <p data-it="Una parte dei reperti Patturelli transitò all’estero prima che il Museo Provinciale Campano (1874) trattenesse in loco il resto; la riscoperta del 1873 aveva intento di vendita antiquaria. Pezzi pregiati come le sfingi erano i primi a partire." data-en="Part of the Patturelli finds went abroad before the Museo Provinciale Campano (1874) kept the rest locally; the 1873 rediscovery aimed at the antiquities market. Prize pieces like the sphinxes were the first to leave."></p>
+      <p class="verifica" data-it="Da verificare: cataloghi di musei stranieri, vendite ottocentesche, sfingi alate in tufo grigio di provenienza campana." data-en="To check: foreign museum catalogues, 19th-century sales, winged sphinxes in grey tuff of Campanian origin."></p></div>
+    <div class="carta"><p class="ruolo" data-it="Pista 3" data-en="Lead 3"></p><h3 data-it="Nei fossi, nella casina, nei muri" data-en="In the ditches, the farmhouse, the walls"></h3>
+      <p data-it="La struttura fu smontata e i materiali «ora recuperati ora ributtati nei fossi» (Rescigno); con i blocchi si fecero la casina e i muri intorno alle terre. Una sfinge potrebbe essere ancora lì, murata o sepolta a pochi metri dal podio." data-en="The structure was dismantled and the material “now recovered, now thrown back into the ditches” (Rescigno); its blocks built the farmhouse and the field walls. A sphinx could still be there, walled up or buried a few metres from the podium."></p>
+      <p class="verifica" data-it="Da verificare: solo da scrivania — foto, mappe e segnalazioni alla Soprintendenza. Nessuno scavo." data-en="To check: from the desk only — photos, maps and reports to the Soprintendenza. No digging."></p></div>
+  </div>
+  <div class="avviso"><strong data-it="E la dea Giovia?" data-en="And the goddess Iovia?"></strong>
+    <span data-it=" Tra le terrecotte del 1845 ce n’era forse una opistografa — scritta su entrambe le facce — con menzione della dea Giovia, e un’altra con un frammento d’epigrafe. Se quella terracotta esiste ancora e venisse identificata, direbbe a chi era davvero dedicato il santuario. È l’altra metà della caccia." data-en=" Among the terracottas of 1845 there was perhaps an opisthographic one — written on both faces — mentioning the goddess Iovia, and another with a fragment of inscription. If that terracotta still exists and were identified, it would say to whom the sanctuary was truly dedicated. It is the other half of the hunt."></span>
+  </div>
+</section>
+
+<section>
+  <h2 data-it="Le persone della storia" data-en="The people in the story"></h2>
+  <div class="schede">
+    <div class="carta"><p class="ruolo" data-it="Lo scopritore" data-en="The discoverer"></p><h3>Carlo Patturelli</h3><p data-it="Figlio di Giovanni, cura gli affari di famiglia e nel 1845 «scopre» il tempio lavorando il fondo. Per paura di perdere la proprietà ricopre, poi demolisce. Protagonista e colpevole insieme." data-en="Son of Giovanni, he ran the family affairs and in 1845 “discovered” the temple while working the estate. Fearing the loss of the property, he covered it over, then demolished it. Protagonist and culprit at once."></p></div>
+    <div class="carta"><p class="ruolo" data-it="I proprietari" data-en="The owners"></p><h3>Luigi Pellegrini · Giovanni Patturelli</h3><p data-it="Nel 1845 il fondo è di Luigi Pellegrini, custode del Palazzo Reale di Caserta, avuto in dote dalla moglie Patturelli. I Patturelli avevano dato alla Reggia un capomastro, un capo giardiniere e un architetto: Giovanni, suocero di Pellegrini." data-en="In 1845 the estate belonged to Luigi Pellegrini, a custodian of the Royal Palace of Caserta, received as dowry from his Patturelli wife. The Patturelli had given the Reggia a master mason, a head gardener and an architect: Giovanni, Pellegrini’s father-in-law."></p></div>
+    <div class="carta"><p class="ruolo" data-it="Le autorità, 1847" data-en="The authorities, 1847"></p><h3>Sideri · Pasquale Ventrone</h3><p data-it="L’ispettore Sideri denuncia lo scavo clandestino all’Avellino; il sindaco di Curti Ventrone descrive i luoghi il 24 settembre 1847. Le carte c’erano: mancò la volontà di fermare tutto." data-en="Inspector Sideri reported the clandestine digging to Avellino; Ventrone, mayor of Curti, described the site on 24 September 1847. The paperwork existed: what was missing was the will to stop it all."></p></div>
+    <div class="carta"><p class="ruolo" data-it="La notizia madre, 1867" data-en="The mother notice, 1867"></p><h3>Giuseppe Fiorelli</h3><p data-it="Nelle Scoverte archeologiche dal 1846 al 1866 registra la base sannitica, le due magnifiche sfingi, le terrecotte, la dea Giovia — e ammette che non resta che «questa sola e incompiuta notizia»." data-en="In his Scoverte archeologiche 1846–1866 he records the Samnite base, the two magnificent sphinxes, the terracottas, the goddess Iovia — and admits nothing remains but “this sole and incomplete notice”."></p></div>
+    <div class="carta"><p class="ruolo" data-it="La ricostruzione, 1907" data-en="The reconstruction, 1907"></p><h3>Herbert Koch</h3><p data-it="Dai resoconti e dai blocchi superstiti al Museo Campano ricostruisce l’altare-tempio: podio, dodici scalini, pilastrini con sfingi alate, edicola con altare e statuetta. Il nostro 3D segue lui." data-en="From the reports and the surviving blocks in the Museo Campano he reconstructed the altar-temple: podium, twelve steps, pillars with winged sphinxes, aedicula with altar and statuette. Our 3D follows him."></p></div>
+    <div class="carta"><p class="ruolo" data-it="La riscoperta scientifica" data-en="The scholarly rediscovery"></p><h3>Amedeo Maiuri · 1930</h3><p data-it="Richiamò l’attenzione degli studiosi sulle Matres in Aspetti e problemi dell’archeologia campana e nel 1933 ordinò le collezioni del Museo Campano: «il più significativo esempio della civiltà italica della Campania»." data-en="He drew scholars’ attention to the Matres in Aspetti e problemi dell’archeologia campana and in 1933 arranged the Museo Campano collections: “the most significant example of the Italic civilisation of Campania”."></p></div>
+    <div class="carta"><p class="ruolo" data-it="La topografia, 2011" data-en="The topography, 2011"></p><h3>Valeria Sampaolo · Luca Cerchiai</h3><p data-it="Sampaolo ricuce scavi, proprietà e planimetria catastale; Cerchiai legge nella linea di massi a nord il basamento di un tempio del V secolo. Da loro vengono metà delle cose in questa pagina." data-en="Sampaolo stitches together excavations, ownership and the cadastral plan; Cerchiai reads the northern line of blocks as the base of a 5th-century temple. Half of this page comes from them."></p></div>
+    <div class="carta"><p class="ruolo" data-it="I dedicanti osci" data-en="The Oscan dedicants"></p><h3>Pakius · Calavio e fratelli · Tr. Blossio</h3><p data-it="Nomi incisi sulle iovila ritrovate capovolte nel 2008: chi dedicava, le ferie minnarie, e il meddix Tr. Blossio, magistrato supremo dei Sanniti. Il santuario aveva una vita istituzionale, non solo devozionale." data-en="Names carved on the iovila found upside down in 2008: the dedicants, the minnarian festivals, and the meddix Tr. Blossius, supreme magistrate of the Samnites. The sanctuary had an institutional life, not only a devotional one."></p></div>
+    <div class="carta"><p class="ruolo" data-it="La dea" data-en="The goddess"></p><h3 data-it="Mater Matuta, con melograna e colomba" data-en="Mater Matuta, with pomegranate and dove"></h3><p data-it="Tra le madri in tufo una sola differiva: in mano destra una melograna, nella sinistra una colomba, simboli di fecondità e pace. Per il Museo Campano era lei, la dea tutelare del tempio della maternità, antica divinità italica dell’aurora e della nascita." data-en="Among the tuff mothers one alone differed: a pomegranate in her right hand, a dove in her left, symbols of fertility and peace. For the Museo Campano she was the tutelary goddess of the temple of motherhood, ancient Italic deity of dawn and birth."></p></div>
+  </div>
+</section>
+
+<section>
+  <h2 data-it="Glossario del santuario" data-en="Glossary of the sanctuary"></h2>
+  <dl class="glossario">
+    <div><dt>Iovila</dt><dd data-it="Stele osche in tufo o terracotta (IV–III sec. a.C.) con iscrizioni rituali delle famiglie capuane. Testo decifrato, significato ancora complesso." data-en="Oscan stelae in tuff or terracotta (4th–3rd c. BC) with ritual inscriptions of Capuan families. The text is deciphered, its meaning still complex."></dd></div>
+    <div><dt>Luco (lúvkeí)</dt><dd data-it="Il bosco sacro: un’iscrizione dice che il santuario delle madri stava in un luco, luogo abitato dalla divinità." data-en="The sacred grove: an inscription says the sanctuary of the mothers stood in a luco, a place inhabited by the deity."></dd></div>
+    <div><dt>Bothros</dt><dd data-it="Pozzo sacro per offerte alla terra: quello a nord del podio è profondo 5,28 metri e conteneva vasi a figure rosse." data-en="Sacred pit for offerings to the earth: the one north of the podium is 5.28 metres deep and held red-figure vases."></dd></div>
+    <div><dt>Matres Matutae</dt><dd data-it="Madri in tufo grigio del Monte Tifata, sedute in trono con uno o più neonati — fino a dodici — in grembo: ex voto per la fecondità e la nascita." data-en="Mothers in grey tuff from Monte Tifata, seated enthroned with one or more infants — up to twelve — in their laps: ex-votos for fertility and birth."></dd></div>
+    <div><dt>Meddix</dt><dd data-it="Magistrato supremo sannitico: il meddix Tr. Blossio è nominato in una iovila del 2008." data-en="Supreme Samnite magistrate: the meddix Tr. Blossius is named in a 2008 iovila."></dd></div>
+    <div><dt data-it="Opistografa" data-en="Opisthographic"></dt><dd data-it="Scritta su entrambe le facce: così sarebbe la terracotta con la menzione della dea Giovia vista nel 1845." data-en="Written on both faces: so, reportedly, was the terracotta mentioning the goddess Iovia seen in 1845."></dd></div>
+    <div><dt data-it="Antefissa · sima" data-en="Antefix · sima"></dt><dd data-it="Terrecotte architettoniche policrome del tetto, del VI e del III secolo, opera di una nota bottega attiva in altri cantieri campani." data-en="Polychrome architectural terracottas of the roof, 6th and 3rd century, from a noted workshop active on other Campanian sites."></dd></div>
+    <div><dt>Ara · edicola</dt><dd data-it="L’altare per le offerte e il tempietto a colonne — il «baldacchino» — che custodiva la statuetta della divinità sulla sommità del podio." data-en="The altar for offerings and the little columned temple — the “canopy” — sheltering the deity’s statuette on top of the podium."></dd></div>
+    <div><dt>Damu · Damia</dt><dd data-it="Termini osci (damu, damuse, damsennias) nelle iscrizioni del santuario, collegati alla dea Damia, per Festo la stessa Bona Dea." data-en="Oscan terms (damu, damuse, damsennias) in the sanctuary inscriptions, linked to the goddess Damia, for Festus the same as Bona Dea."></dd></div>
+    <div><dt>Porta Iovis</dt><dd data-it="La porta orientale dell’antica Capua sulla Via Appia, presso la quale sorgeva il santuario, fuori le mura." data-en="The eastern gate of ancient Capua on the Via Appia, near which the sanctuary stood, outside the walls."></dd></div>
+  </dl>
 </section>
 
 <section>
@@ -154,6 +310,24 @@
   </div>
 </section>
 
+<section>
+  <h2 data-it="Leggi le fonti" data-en="Read the sources"></h2>
+  <ul class="fonti">
+    <li><a href="https://cultura.regione.campania.it/web/archeologia/percorso-narrativo?id=267790" target="_blank" rel="noopener">Regione Campania — Il Santuario di Fondo Patturelli</a>
+      <p data-it="Il racconto istituzionale: altare in tufo grigio, gradinata circondata da sfingi, baldacchino, terrecotte policrome." data-en="The institutional account: grey tuff altar, stair surrounded by sphinxes, canopy, polychrome terracottas."></p></li>
+    <li><a href="https://museocampanocapua.it/post/l-fondo-patturelli-di-curti-e-il-culto-della-mater-matuta" target="_blank" rel="noopener">Museo Campano — Il Fondo Patturelli e il culto della Mater Matuta</a>
+      <p data-it="Dal museo che custodisce i reperti: podio, dispersione, nascita del museo nel 1874." data-en="From the museum that holds the finds: podium, dispersal, the museum’s founding in 1874."></p></li>
+    <li><a href="https://museocampanocapua.it/post/le-matres-matutae" target="_blank" rel="noopener">Museo Campano — Le Matres Matutae</a>
+      <p data-it="La dea con melograna e colomba, Maiuri 1930, le ricerche 1873–1887." data-en="The goddess with pomegranate and dove, Maiuri 1930, the 1873–1887 investigations."></p></li>
+    <li><a href="https://www.ledonline.it/acme/allegati/Acme-11-II_02_Sampaolo.pdf" target="_blank" rel="noopener">Valeria Sampaolo — I nuovi scavi del Fondo Patturelli (Acme LXIV-II, 2011) · PDF</a>
+      <p data-it="La definizione topografica: proprietà, planimetria catastale, tempio di V secolo, bothros." data-en="The topographic definition: ownership, cadastral plan, 5th-century temple, bothros."></p></li>
+    <li><a href="https://www.persee.fr/doc/ccgg_1016-9008_2009_num_20_1_1689" target="_blank" rel="noopener">Michael H. Crawford — The Fondo Patturelli sanctuary at Capua (2009)</a>
+      <p data-it="I resoconti ottocenteschi dello scavo, compreso il rapporto di Carlo Patturelli in parte inedito." data-en="The 19th-century excavation reports, including Carlo Patturelli’s partly unpublished account."></p></li>
+    <li><a href="https://reggiadicaserta.cultura.gov.it/scopri-il-complesso/museo-campano/" target="_blank" rel="noopener">Reggia di Caserta — Museo Campano</a>
+      <p data-it="Più di 200 Matres in tufo del Monte Tifata, Palazzo Antignano, la visita oggi." data-en="More than 200 Matres in Monte Tifata tuff, Palazzo Antignano, visiting today."></p></li>
+  </ul>
+</section>
+
 <footer>
   <strong>Capua Antiqua</strong> · <span data-it="Ricerca e ricostruzione 3D di" data-en="Research and 3D reconstruction by"></span> Martino Merola, IU8LMC.
   <span data-it="Modello ipotetico da fonti scritte (Fiorelli 1867; Koch 1907; Sampaolo, Acme 2011; Regione Campania). Fondo Patturelli, località Petrara, Curti — antica Capua." data-en="Hypothetical model from written sources (Fiorelli 1867; Koch 1907; Sampaolo, Acme 2011; Regione Campania). Fondo Patturelli, Petrara, Curti — ancient Capua."></span>
@@ -172,24 +346,67 @@ var PARTI={
  gradinata:{it:['Gradinata — dodici scalini','Dodici scalini frontali salgono al podio. La processione li percorreva tra i pilastrini con le sfingi, come su una scala sacra verso l\u2019ara. Il numero, dodici, viene dalla ricostruzione di Koch.','Koch 1907: «gradinata di dodici scalini».'],
         en:['Stair — twelve steps','Twelve frontal steps climb to the podium. The procession mounted them between the sphinx pillars, as on a sacred stair towards the altar. The number, twelve, comes from Koch\u2019s reconstruction.','Koch 1907: “stair of twelve steps”.'],
         anchor:[0,2.0,9.2],cam:[9,5.5,24],tgt:[0,2.2,7]},
- sfingi:{it:['Sfingi alate','Ai lati della gradinata, pilastrini sormontati da sfingi alate: corpo di leone, testa umana, ali spiegate verso l\u2019alto. Fiorelli parla di «due magnifiche sfingi». Dove siano finite è una delle domande aperte della ricerca.','Fiorelli 1867, p. 15; Koch 1907.'],
+ sfingi:{it:['Sfingi alate','Ai lati della gradinata, pilastrini sormontati da sfingi alate: corpo di leone, testa umana, ali spiegate verso l\u2019alto. Fiorelli parla di «due magnifiche sfingi»; nel 1875–76 se ne recuperarono altre scavando il tempio distrutto. Koch le rimise al loro posto dai resoconti e dai blocchi del Museo Campano. Dove siano finite le originali è la caccia aperta di Capua Antiqua — vedi la sezione qui sotto.','Fiorelli 1867, p. 15; Koch 1907.'],
         en:['Winged sphinxes','Flanking the stair, small pillars topped by winged sphinxes: lion\u2019s body, human head, wings swept upward. Fiorelli speaks of “two magnificent sphinxes”. Where they ended up is one of the open questions of the research.','Fiorelli 1867, p. 15; Koch 1907.'],
         anchor:[3.6,5.6,10.6],cam:[11,6.5,22],tgt:[2.6,4.4,9.5]},
- edicola:{it:['Edicola / baldacchino','Sulla sommità del podio, un\u2019edicola a colonne con frontone — il «baldacchino» delle fonti — custodiva la statuetta della divinità. È la parte più congetturale del modello: nessuna colonna è sopravvissuta in piedi.','Koch 1907; Regione Campania.'],
+ edicola:{it:['Edicola / baldacchino','Sulla sommità del podio, un\u2019edicola a colonne con frontone — il «baldacchino» delle fonti — custodiva la statuetta della divinità. È la parte più congetturale del modello: nessuna colonna è sopravvissuta in piedi. Ma le terrecotte del tetto sì: antefisse, sime e lastre policrome del VI e del III secolo, di una bottega nota in tutta la Campania.','Koch 1907; Regione Campania.'],
         en:['Aedicula / canopy','On top of the podium, a columned aedicula with pediment — the “canopy” of the sources — sheltered the statuette of the deity. It is the most conjectural part of the model: no column survived standing.','Koch 1907; Regione Campania.'],
         anchor:[0,8.6,-1.6],cam:[13,10,16],tgt:[0,6,-1]},
  ara:{it:['Ara','Davanti all\u2019edicola, sulla piattaforma, l\u2019ara per le offerte. Qui avveniva il rito, in vista della gradinata e del bosco sacro.','Koch 1907: «edicola con altare e statuetta».'],
         en:['Altar (ara)','Before the aedicula, on the platform, stood the altar for offerings. Here the rite took place, in view of the stair and the sacred grove.','Koch 1907: “aedicula with altar and statuette”.'],
         anchor:[0,4.9,2.2],cam:[8,8,15],tgt:[0,4.2,1.4]},
- matres:{it:['Matres Matutae','Intorno al podio, le madri in tufo sedute con i neonati in grembo: oltre cento statue, il segno del santuario delle Matres Matutae, legato alla nascita e alla protezione dei bambini.','Santuario di Fondo Patturelli; scavi 1875–76 e successivi.'],
-        en:['Matres Matutae','Around the podium, the tuff mothers seated with infants in their laps: over a hundred statues, the hallmark of the sanctuary of the Matres Matutae, tied to birth and the protection of children.','Fondo Patturelli sanctuary; 1875–76 and later excavations.'],
+ matres:{it:['Matres Matutae','Intorno al podio, le madri in tufo grigio del Monte Tifata, sedute in trono con i neonati in grembo — fino a dodici per statua, tre perfino accovacciate come partorienti. Oltre cento secondo la Regione, circa centosessanta in altre sintesi, più di duecento quelle oggi al Museo Campano: i numeri variano, l’unicità no. Una sola madre differiva dalle altre: melograna e colomba in mano. Era la dea.','Santuario di Fondo Patturelli; scavi 1875–76 e successivi.'],
+        en:['Matres Matutae','Around the podium, the mothers in grey Monte Tifata tuff, seated enthroned with infants in their laps — up to twelve per statue, three even squatting as if in labour. Over a hundred per the Regione, about a hundred and sixty in other accounts, more than two hundred now in the Museo Campano: the numbers vary, the uniqueness does not. One mother alone differed: pomegranate and dove in her hands. She was the goddess.','Fondo Patturelli sanctuary; 1875–76 and later excavations.'],
         anchor:[-8.6,2.4,7.6],cam:[-16,6,17],tgt:[-8.5,1.4,3.5]},
- iovila:{it:['Stele iovila','Le iovila sono stele osche in tufo e terracotta (IV–III secolo a.C.) con iscrizioni rituali, dedicate dalle famiglie capuane nel bosco sacro. Nel 2008 ne furono trovate due capovolte, a tre metri di profondità.','Sampaolo, Acme 2011.'],
-        en:['Iovila stelae','The iovila are Oscan stelae in tuff and terracotta (4th–3rd century BC) with ritual inscriptions, dedicated by Capuan families in the sacred grove. In 2008 two were found upside down, three metres down.','Sampaolo, Acme 2011.'],
-        anchor:[9.4,2.0,6.5],cam:[17,6,18],tgt:[8.8,1.2,5.5]}
+ iovila:{it:['Stele iovila','Le iovila sono stele osche in tufo e terracotta (IV–III secolo a.C.) con iscrizioni rituali, dedicate dalle famiglie capuane nel bosco sacro: diciassette in terracotta e nove in tufo quelle note, solo cinque o sei quasi integre. Nel 2008 ne furono trovate due capovolte, a tre metri di profondità: Pakius, Calavio e i fratelli, il meddix Tr. Blossio.','Sampaolo, Acme 2011.'],
+        en:['Iovila stelae','The iovila are Oscan stelae in tuff and terracotta (4th–3rd century BC) with ritual inscriptions, dedicated by Capuan families in the sacred grove: seventeen in terracotta and nine in tuff are known, only five or six nearly intact. In 2008 two were found upside down, three metres down: Pakius, Calavius and his brothers, the meddix Tr. Blossius.','Sampaolo, Acme 2011.'],
+        anchor:[9.4,2.0,6.5],cam:[17,6,18],tgt:[8.8,1.2,5.5]},
+ bothros:{it:['Tempio di V secolo e bothros','A nord del podio corre una linea di grandi massi di tufo orientata nord-ovest / sud-est: per Cerchiai, il basamento di un tempio del V secolo a.C. Accanto, un capitello ionico e il bothros, pozzo sacro profondo 5,28 metri con vasi a figure rosse. Il santuario era già antico quando il podio con le sfingi fu costruito, secoli dopo.','Sampaolo, Acme 2011; Cerchiai.'],
+        en:['5th-century temple and bothros','North of the podium runs a line of great tuff blocks oriented north-west / south-east: for Cerchiai, the base of a 5th-century BC temple. Beside it, an Ionic capital and the bothros, a sacred well 5.28 metres deep with red-figure vases. The sanctuary was already ancient when the sphinx podium was built, centuries later.','Sampaolo, Acme 2011; Cerchiai.'],
+        anchor:[-1,2.4,-11.6],cam:[10,9,-24],tgt:[-1,1,-10]},
+ appia:{it:['Via Appia e Porta Iovis','Il santuario sorgeva appena fuori la porta orientale di Capua, la Porta Iovis, sulla Via Appia: ottanta metri a est delle mura, duecento a sud della porta del Ponte di San Prisco. Chi arrivava in città passava davanti alle sfingi. Oggi la stessa strada è la Via Nazionale Appia, e sul posto c’è Le Corti.','Sampaolo, Acme 2011; Regione Campania.'],
+        en:['Via Appia and Porta Iovis','The sanctuary stood just outside Capua’s eastern gate, the Porta Iovis, on the Via Appia: eighty metres east of the walls, two hundred south of the Ponte di San Prisco gate. Everyone entering the city passed before the sphinxes. Today the same road is the Via Nazionale Appia, and Le Corti stands on the spot.','Sampaolo, Acme 2011; Regione Campania.'],
+        anchor:[11,1.8,23.5],cam:[16,8,38],tgt:[2,2,16]}
 };
-var ORDER=['podio','gradinata','sfingi','edicola','ara','matres','iovila'];
+var ORDER=['podio','gradinata','sfingi','edicola','ara','matres','iovila','bothros','appia'];
 var selected='sfingi';
+
+/* ---------- posizioni della camera (slider) ---------- */
+var POSIZIONI=[
+ {breve:{it:'Fronte',en:'Front'},
+  nome:{it:'1 · Fronte, dalla Via Appia',en:'1 · Front, from the Via Appia'},
+  desc:{it:'Come lo vedeva chi arrivava da Capua: gradinata di dodici scalini, sfingi ai lati, edicola sulla sommità.',en:'As seen by those arriving from Capua: the twelve-step stair, sphinxes at its sides, aedicula on top.'},
+  cam:[0,7,34],tgt:[0,3.4,2]},
+ {breve:{it:'Tre quarti',en:'Three-quarter'},
+  nome:{it:'2 · Tre quarti',en:'2 · Three-quarter view'},
+  desc:{it:'Il podio in tufo grigio, la piattaforma e il baldacchino, con il bosco sacro intorno.',en:'The grey tuff podium, the platform and the canopy, with the sacred grove around it.'},
+  cam:[20,11,27],tgt:[0,3.2,2]},
+ {breve:{it:'Sfingi',en:'Sphinxes'},
+  nome:{it:'3 · Gradinata e sfingi alate',en:'3 · Stair and winged sphinxes'},
+  desc:{it:'Da vicino, i pilastrini con le due «magnifiche sfingi» di Fiorelli che fiancheggiano la scala sacra.',en:'Close up, the pillars with Fiorelli\u2019s two “magnificent sphinxes” flanking the sacred stair.'},
+  cam:[11,6.5,22],tgt:[2.6,4.4,9.5]},
+ {breve:{it:'Lato est',en:'East side'},
+  nome:{it:'4 · Lato est, le stele iovila',en:'4 · East side, the iovila stelae'},
+  desc:{it:'Sul fianco orientale del podio, le stele osche dedicate dalle famiglie capuane nel bosco sacro.',en:'On the eastern flank of the podium, the Oscan stelae dedicated by Capuan families in the sacred grove.'},
+  cam:[24,11,6],tgt:[3,3,2]},
+ {breve:{it:'Retro',en:'Rear'},
+  nome:{it:'5 · Retro, dietro l\u2019edicola',en:'5 · Rear, behind the aedicula'},
+  desc:{it:'Il retro del podio e la parete di fondo della cella, verso il secondo tempio più antico a nord.',en:'The back of the podium and the cella\u2019s rear wall, towards the older second temple to the north.'},
+  cam:[14,13,-20],tgt:[0,4,-1]},
+ {breve:{it:'Nord antico',en:'Ancient north'},
+  nome:{it:'6 · Nord: tempio di V secolo e bothros',en:'6 · North: 5th-century temple and bothros'},
+  desc:{it:'Dietro il podio, la linea di massi del tempio più antico, il capitello ionico e il pozzo sacro profondo 5,28 metri.',en:'Behind the podium, the block line of the older temple, the Ionic capital and the sacred well 5.28 metres deep.'},
+  cam:[-6,12,-26],tgt:[-1,1.5,-8]},
+ {breve:{it:'Lato ovest',en:'West side'},
+  nome:{it:'7 · Lato ovest, le Matres Matutae',en:'7 · West side, the Matres Matutae'},
+  desc:{it:'Le madri in tufo sedute con i neonati in grembo, segno del santuario della nascita e dei bambini.',en:'The tuff mothers seated with infants in their laps, hallmark of the sanctuary of birth and children.'},
+  cam:[-23,11,8],tgt:[-4,3,2]},
+ {breve:{it:'Dall\u2019alto',en:'From above'},
+  nome:{it:'8 · Dall\u2019alto',en:'8 · From above'},
+  desc:{it:'La pianta dell\u2019altare monumentale: podio rettangolare, gradinata frontale, ara ed edicola in asse.',en:'The plan of the monumental altar: rectangular podium, frontal stair, altar and aedicula on axis.'},
+  cam:[2,43,21],tgt:[0,1,3]}
+];
+var posLibera=false, posPlaying=false, sliderAnim=null;
 
 /* ---------- language ---------- */
 function applyLang(){
@@ -201,6 +418,7 @@ function applyLang(){
     if(v!==null){ if(v.indexOf('<')>-1) el.innerHTML=v; else el.textContent=v; }
   });
   buildParti(); showScheda(selected); buildLabels();
+  buildTappe(); updatePosCaption(); updatePlayBtn(); updateNota();
 }
 document.getElementById('btn-it').onclick=function(){lang='it';applyLang();};
 document.getElementById('btn-en').onclick=function(){lang='en';applyLang();};
@@ -223,10 +441,93 @@ function showScheda(k){
     '<h2>'+d[0]+'</h2><p>'+d[1]+'</p><p class="fonte">'+(lang==='it'?'Fonte: ':'Source: ')+d[2]+'</p>';
 }
 
+/* ---------- slider delle posizioni ---------- */
+var posSlider=document.getElementById('pos-slider');
+var lastCaptionKey='';
+function nearestPos(){return Math.max(0,Math.min(POSIZIONI.length-1,Math.round(+posSlider.value/100)));}
+function buildTappe(){
+  var box=document.getElementById('tappe');box.innerHTML='';
+  POSIZIONI.forEach(function(p,i){
+    var b=document.createElement('button');b.type='button';
+    b.textContent=p.breve[lang];
+    b.onclick=function(){goToPos(i);};
+    box.appendChild(b);
+  });
+}
+function updatePosCaption(){
+  var nome=document.getElementById('pos-nome'),desc=document.getElementById('pos-desc');
+  var key,n,d,idx=-1;
+  if(posLibera){
+    key='libera-'+lang;
+    n=lang==='it'?'Vista libera':'Free view';
+    d=lang==='it'?'— stai ruotando il modello a mano. Muovi lo slider per tornare alle posizioni.':'— you are turning the model by hand. Move the slider to return to the viewpoints.';
+  }else{
+    idx=nearestPos();key=idx+'-'+lang;
+    n=POSIZIONI[idx].nome[lang];d=POSIZIONI[idx].desc[lang];
+  }
+  if(key!==lastCaptionKey){
+    lastCaptionKey=key;nome.textContent=n;desc.textContent=d;
+    posSlider.setAttribute('aria-valuetext',n);
+  }
+  var tappe=document.getElementById('tappe').children;
+  for(var i=0;i<tappe.length;i++)tappe[i].classList.toggle('on',i===idx);
+}
+function updatePlayBtn(){
+  document.getElementById('btn-play').textContent=posPlaying
+    ?'❚❚ '+(lang==='it'?'Pausa':'Pause')
+    :'▶ '+(lang==='it'?'Animazione':'Play tour');
+}
+function stopPlay(){if(posPlaying){posPlaying=false;updatePlayBtn();}}
+function applyPos(v){
+  posLibera=false;
+  if(!camera||!controls){updatePosCaption();return;}
+  camAnim=null;
+  if(controls.autoRotate){controls.autoRotate=false;
+    document.getElementById('btn-ruota').classList.remove('on');}
+  var p=Math.max(0,Math.min(POSIZIONI.length-1,v/100));
+  var i=Math.min(Math.floor(p),POSIZIONI.length-2),f=p-i;
+  f=f*f*(3-2*f);
+  var A=POSIZIONI[i],B=POSIZIONI[i+1];
+  var tgt=[0,1,2].map(function(k){return A.tgt[k]+(B.tgt[k]-A.tgt[k])*f;});
+  var cam=[0,1,2].map(function(k){return A.cam[k]+(B.cam[k]-A.cam[k])*f;});
+  var asp=container.clientWidth/Math.max(container.clientHeight,1);
+  var scala=asp<0.85?1.35:1;
+  camera.position.set(tgt[0]+(cam[0]-tgt[0])*scala,
+                      tgt[1]+(cam[1]-tgt[1])*scala,
+                      tgt[2]+(cam[2]-tgt[2])*scala);
+  controls.target.set(tgt[0],tgt[1],tgt[2]);
+  updatePosCaption();
+}
+function goToPos(i){
+  stopPlay();
+  i=Math.max(0,Math.min(POSIZIONI.length-1,i));
+  var to=i*100,from=+posSlider.value;
+  if(reduceMotion||Math.abs(to-from)<2){posSlider.value=to;applyPos(to);return;}
+  sliderAnim={from:from,to:to,t:0,dur:Math.max(.45,Math.abs(to-from)/420)};
+}
+function setFreeView(){posLibera=true;stopPlay();sliderAnim=null;updatePosCaption();}
+posSlider.addEventListener('input',function(){
+  stopPlay();sliderAnim=null;applyPos(+posSlider.value);
+});
+posSlider.addEventListener('wheel',function(e){
+  e.preventDefault();stopPlay();sliderAnim=null;
+  var v=Math.max(0,Math.min(700,+posSlider.value+(e.deltaY>0?16:-16)));
+  posSlider.value=v;applyPos(v);
+},{passive:false});
+document.getElementById('pos-prev').onclick=function(){goToPos(nearestPos()-1);};
+document.getElementById('pos-next').onclick=function(){goToPos(nearestPos()+1);};
+document.getElementById('btn-play').onclick=function(){
+  if(posPlaying){stopPlay();return;}
+  sliderAnim=null;
+  if(+posSlider.value>=700){posSlider.value=0;applyPos(0);}
+  posPlaying=true;updatePlayBtn();
+};
+
 /* ---------- three.js ---------- */
 var container=document.getElementById('scena');
 var renderer,scene,camera,controls,sun,hemi,groups={},labelEls={},highlight=null;
 var camAnim=null, tramonto=false;
+var flames=[], clouds=[], procGroup=null, procOn=true, procFigs=[], buried=null, groundMats=[], sottoOn=false, certezzaOn=false;
 var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function tufoTexture(base,speck,joint){
@@ -379,6 +680,64 @@ function buildTree(mTrunk,mLeaf,mLeaf2,pine){
   return g;
 }
 
+
+function buildAmphora(mBody,mBand,h){
+  var g=new THREE.Group();var s=h||1;
+  var pts=[];[[0,0],[.16,0],[.3,.18],[.36,.5],[.3,.85],[.16,1.05],[.15,1.22],[.22,1.3]].forEach(function(p){pts.push(new THREE.Vector2(p[0],p[1]));});
+  var body=new THREE.Mesh(new THREE.LatheGeometry(pts,20),mBody);body.castShadow=true;g.add(body);
+  var band=cyl(g,.315,.345,.16,mBand,0,.62,0,20);
+  [-1,1].forEach(function(side){
+    var hd=new THREE.Mesh(new THREE.TorusGeometry(.17,.04,8,16,Math.PI),mBody);
+    hd.position.set(side*.24,1.02,0);hd.rotation.z=side>0?-Math.PI/2:Math.PI/2;hd.castShadow=true;g.add(hd);
+  });
+  g.scale.setScalar(s);return g;
+}
+function buildFigure(color,carry){
+  var g=new THREE.Group();
+  var robe=new THREE.MeshStandardMaterial({color:color,roughness:.9});
+  var skin=new THREE.MeshStandardMaterial({color:0xc99b72,roughness:.8});
+  cyl(g,.2,.36,1.02,robe,0,.51,0,14);
+  cyl(g,.21,.2,.34,robe,0,1.16,0,14);
+  var head=new THREE.Mesh(new THREE.SphereGeometry(.165,18,14),skin);
+  head.position.y=1.52;head.castShadow=true;g.add(head);
+  var hair=new THREE.Mesh(new THREE.SphereGeometry(.175,18,12,0,Math.PI*2,0,Math.PI*.55),
+    new THREE.MeshStandardMaterial({color:0x3a2a1c,roughness:1}));
+  hair.position.y=1.56;g.add(hair);
+  [-1,1].forEach(function(side){
+    var arm=cyl(g,.055,.065,.62,skin,side*.26,1.12,carry?.16:.02,10);
+    arm.rotation.z=side*(carry?.35:.22);arm.rotation.x=carry?-.95:-.15;
+  });
+  if(carry==='amphora'){
+    var a=buildAmphora(new THREE.MeshStandardMaterial({color:0xa85a35,roughness:.85}),
+      new THREE.MeshStandardMaterial({color:0x4a3423,roughness:.9}),.42);
+    a.position.set(0,.78,.34);g.add(a);
+  }else if(carry==='basket'){
+    cyl(g,.24,.18,.22,new THREE.MeshStandardMaterial({color:0x9a7a45,roughness:1}),0,.95,.36,14);
+    [.12,-.1,.02].forEach(function(dx,i){
+      var fr=new THREE.Mesh(new THREE.SphereGeometry(.09,12,10),
+        new THREE.MeshStandardMaterial({color:i%2?0x7d9b4a:0xb03a2a,roughness:.7}));
+      fr.position.set(dx,1.1,.36+(i-1)*.1);g.add(fr);
+    });
+  }else if(carry==='staff'){
+    var st=cyl(g,.03,.03,1.7,new THREE.MeshStandardMaterial({color:0x5d4630,roughness:1}),.34,.85,.18,8);
+    st.rotation.x=.12;
+  }
+  return g;
+}
+function buildBrazier(mBronze){
+  var g=new THREE.Group();
+  for(var i=0;i<3;i++){
+    var leg=cyl(g,.04,.05,1.05,mBronze,Math.cos(i*2.09)*.3,.5,Math.sin(i*2.09)*.3,8);
+    leg.rotation.z=Math.cos(i*2.09)*.32;leg.rotation.x=-Math.sin(i*2.09)*.32;
+  }
+  var bowl=new THREE.Mesh(new THREE.CylinderGeometry(.52,.2,.3,18),mBronze);
+  bowl.position.y=1.12;bowl.castShadow=true;g.add(bowl);
+  var flame=new THREE.Mesh(new THREE.ConeGeometry(.26,.72,14),
+    new THREE.MeshStandardMaterial({color:0xe8862e,emissive:0xc25a10,emissiveIntensity:1.7,roughness:.4}));
+  flame.position.y=1.58;flame.userData.keep=true;g.add(flame);flames.push(flame);
+  return g;
+}
+
 function init(){
   renderer=new THREE.WebGLRenderer({antialias:true});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
@@ -399,6 +758,7 @@ function init(){
   controls.enableDamping=true;controls.dampingFactor=.06;
   controls.maxPolarAngle=Math.PI*.495;controls.minDistance=7;controls.maxDistance=75;
   controls.autoRotateSpeed=.8;
+  controls.addEventListener('start',function(){setFreeView();});
 
   hemi=new THREE.HemisphereLight(0xeaf2ff,0x8a7a55,.85);scene.add(hemi);
   sun=new THREE.DirectionalLight(0xfff1d6,2.4);
@@ -429,7 +789,8 @@ function init(){
   var court=new THREE.Mesh(new THREE.CircleGeometry(17.5,44),
     new THREE.MeshStandardMaterial({color:0xcbbd97,roughness:1}));
   court.rotation.x=-Math.PI/2;court.position.y=.02;court.receiveShadow=true;scene.add(court);
-  var path=box(scene,4.6,.06,17,mat(paleTex,2,7),0,.05,19);path.castShadow=false;
+  var path=box(scene,4.6,.06,10.5,mat(paleTex,2,5),0,.05,15.4);path.castShadow=false;
+  groundMats=[ground.material,court.material,path.material];
 
   /* ---- PODIO ---- */
   var podio=new THREE.Group();groups.podio=podio;scene.add(podio);
@@ -569,8 +930,134 @@ function init(){
     hill.scale.y=h[3]/h[2];hill.position.set(h[0],0,h[1]);scene.add(hill);
   });
 
+
+  /* ---- VIA APPIA ---- */
+  var appia=new THREE.Group();groups.appia=appia;scene.add(appia);
+  var basaltTex=tufoTexture('#5b564e',['#403c36','#716a5f','#2f2c28'],'rgba(25,23,20,.7)');
+  var road=box(appia,95,.22,6.6,mat(basaltTex,16,1.4),0,.11,23.8);road.castShadow=false;
+  groundMats.push(road.material);
+  [-1,1].forEach(function(side){box(appia,95,.34,.5,mDark,0,.17,23.8+side*3.55);});
+  var mile=cyl(appia,.34,.42,1.7,mStone,6.8,.85,20.1,16);
+  cyl(appia,.4,.36,.24,mDark,6.8,1.8,20.1,16);
+  [[-14,21.2],[18,26.3],[-24,26.1]].forEach(function(p){
+    var a=buildAmphora(mTerra,mTerra2,.8);a.position.set(p[0],0,p[1]);appia.add(a);
+  });
+
+  /* ---- TEMPIO V SECOLO + BOTHROS (nord) ---- */
+  var both=new THREE.Group();groups.bothros=both;scene.add(both);
+  for(var bi=0;bi<8;bi++){
+    if(bi===4)continue;
+    var bx=-8.5+bi*1.85, bz=-13.4+bi*.72;
+    box(both,1.75,.85+(bi%3)*.22,1.15,bi%2?mTufo:mStone,bx,.45,bz,-.37);
+  }
+  box(both,1.5,.6,1.0,mTufo,-3.2,.3,-9.6,.5);
+  cyl(both,.55,.62,.7,mStone,4.6,.35,-8.2,18);            // column drum
+  cyl(both,.5,.56,.62,mStone,5.9,.31,-7.4,18);
+  var capG=new THREE.Group();capG.position.set(3.4,0,-9.4);both.add(capG); // ionic capital
+  cyl(capG,.34,.42,.5,mStone,0,.25,0,16);
+  box(capG,1.15,.34,.8,mStone,0,.68,0);
+  [-1,1].forEach(function(side){
+    var vol=new THREE.Mesh(new THREE.TorusGeometry(.2,.09,10,20),mStone);
+    vol.position.set(side*.48,.68,.42);vol.castShadow=true;capG.add(vol);
+  });
+  box(capG,1.3,.18,.95,mDark,0,.94,0);
+  var well=new THREE.Group();well.position.set(7.6,0,-11.2);both.add(well);
+  var rim=new THREE.Mesh(new THREE.TorusGeometry(1.08,.24,12,26),mTufo);
+  rim.rotation.x=Math.PI/2;rim.position.y=.32;rim.castShadow=true;well.add(rim);
+  var shaft=new THREE.Mesh(new THREE.CylinderGeometry(1.02,1.02,5.28,22,1,true),
+    new THREE.MeshStandardMaterial({color:0x4a3b2a,roughness:1,side:THREE.BackSide}));
+  shaft.position.y=.3-2.64;well.add(shaft);
+  var wbase=new THREE.Mesh(new THREE.CircleGeometry(1.02,22),
+    new THREE.MeshStandardMaterial({color:0x2e2418,roughness:1}));
+  wbase.rotation.x=-Math.PI/2;wbase.position.y=.3-5.28;well.add(wbase);
+  [[-1.7,.9,.75],[1.6,1.1,.6],[.4,1.9,.5]].forEach(function(p){
+    var v=buildAmphora(new THREE.MeshStandardMaterial({color:0x8a3b22,roughness:.8}),
+      new THREE.MeshStandardMaterial({color:0x2b2119,roughness:.85}),p[2]);
+    v.position.set(p[0],0,p[1]);well.add(v);
+  });
+
+  /* ---- offerte, bracieri, ghirlande, antefisse ---- */
+  [[-3.5,12.9],[3.5,12.9]].forEach(function(p){
+    var br=buildBrazier(mBronze);br.position.set(p[0],0,p[1]);scene.add(br);
+  });
+  [[-6.2,6.4,.9],[-5.6,6.9,.65],[6.3,6.2,.85],[6.9,6.8,.6],[-8,9.6,.7]].forEach(function(p){
+    var a=buildAmphora(mTerra,mTerra2,p[2]);a.position.set(p[0],0,p[1]);scene.add(a);
+  });
+  for(var vi=0;vi<6;vi++){ // votive terracotta figurines by the iovila
+    var vf=new THREE.Group();
+    cyl(vf,.09,.15,.42,mTerra,0,.21,0,10);
+    var vh=new THREE.Mesh(new THREE.SphereGeometry(.1,12,10),mTerra);vh.position.y=.52;vf.add(vh);
+    vf.position.set(8.2+vi*.55,0,10.2+(vi%2)*.5);scene.add(vf);
+  }
+  var garlandCurve=new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-2.7,colY+3.25,ez+1.95),new THREE.Vector3(-1.3,colY+2.75,ez+2.1),
+    new THREE.Vector3(0,colY+2.62,ez+2.15),new THREE.Vector3(1.3,colY+2.75,ez+2.1),
+    new THREE.Vector3(2.7,colY+3.25,ez+1.95)]);
+  var garland=new THREE.Mesh(new THREE.TubeGeometry(garlandCurve,32,.09,8),mLeaf2);
+  garland.castShadow=true;ed.add(garland);
+  for(var gi=0;gi<=10;gi++){
+    var gp=garlandCurve.getPoint(gi/10);
+    var fl=new THREE.Mesh(new THREE.SphereGeometry(.1,10,8),
+      new THREE.MeshStandardMaterial({color:gi%2?0xf0e3c8:0xb03a2a,roughness:.7}));
+    fl.position.copy(gp);fl.position.y-=.08;ed.add(fl);
+  }
+  for(var ai=0;ai<9;ai++){ // antefixes along the front eave
+    var disc2=cyl(ed,.21,.21,.09,ai%2?mTerra:mTerra2,-2.9+ai*.725,entY+.72,ez+2.42,16);
+    disc2.rotation.x=Math.PI/2;
+    var knob=new THREE.Mesh(new THREE.SphereGeometry(.08,10,8),mStone);
+    knob.position.set(-2.9+ai*.725,entY+.72,ez+2.5);ed.add(knob);
+  }
+  var fruitBowl=cyl(ara,.42,.2,.2,mBronze,.55,TOP+1.64,2.3,16);
+  [[.45,0xb03a2a],[.65,0x7d9b4a],[.55,0xd9a441]].forEach(function(p){
+    var fr2=new THREE.Mesh(new THREE.SphereGeometry(.11,12,10),
+      new THREE.MeshStandardMaterial({color:p[1],roughness:.65}));
+    fr2.position.set(p[0],TOP+1.8,2.3);ara.add(fr2);
+  });
+
+  /* ---- processione ---- */
+  procGroup=new THREE.Group();scene.add(procGroup);
+  var tuniche=[0xf0e6d2,0x9a4a2e,0x4a5d7a,0xc9a24a,0x6b7a4a,0xe8dcc4,0x7a3b4a];
+  var carichi=['staff','amphora','basket',null,'amphora',null,'basket'];
+  for(var pi=0;pi<7;pi++){
+    var fig=buildFigure(tuniche[pi],carichi[pi]);
+    fig.scale.setScalar(1.06);procGroup.add(fig);procFigs.push(fig);
+  }
+
+  /* ---- sotto terra: cio che resta sepolto ---- */
+  buried=new THREE.Group();scene.add(buried);
+  box(buried,16,.5,12,mDark,0,-.55,0);                    // podio foundations
+  [[3.2,4.5,.4],[4.6,5.6,-.3]].forEach(function(p){      // iovila capovolte a -3 m (2008)
+    var st=buildIovila(mStone);st.position.set(p[0],-1.35,p[1]);
+    st.rotation.z=Math.PI;st.rotation.y=p[2];buried.add(st);
+  });
+  box(buried,2.2,1.1,1.4,mTufo,1.2,-2.6,6.2,.3);          // altare in tufo a -3 m
+  var buriedMater=buildMater(mStone,mDark);
+  buriedMater.position.set(-6.5,-1.9,3.5);buriedMater.rotation.set(0,.7,Math.PI/2.15);
+  buried.add(buriedMater);
+  for(var si=0;si<26;si++){                               // terracotta shards
+    var sh=box(buried,.5+((si*13)%4)*.16,.09,.4,si%3?mTerra:mTerra2,
+      -9+((si*37)%19),-1.2-((si*7)%3)*.8,-4+((si*23)%13),(si*1.7)%3);
+    sh.rotation.z=((si*11)%5)*.14;
+  }
+  [[-11,8],[11.5,9],[-12,-2]].forEach(function(p){        // fallen sphinx-sized blocks
+    box(buried,2.4,1.2,1.5,mTufo,p[0],-1.6,p[1],.6);
+  });
+
+  /* ---- nuvole ---- */
+  var cloudMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,transparent:true,opacity:.82,depthWrite:false});
+  [[-26,29,-38,1.3],[14,33,-46,1.6],[34,27,-24,1],[-40,31,-8,1.1],[4,36,-58,1.9]].forEach(function(p){
+    var cl=new THREE.Group();
+    [[0,0,0,3.2],[2.6,-.3,.6,2.3],[-2.7,-.4,-.4,2.1],[1,.7,-.8,1.9]].forEach(function(b){
+      var puff=new THREE.Mesh(new THREE.SphereGeometry(b[3],18,12),cloudMat);
+      puff.scale.y=.42;puff.position.set(b[0],b[1],b[2]);cl.add(puff);
+    });
+    cl.position.set(p[0],p[1],p[2]);cl.scale.setScalar(p[3]);
+    scene.add(cl);clouds.push(cl);
+  });
+
   buildLabels();
   select(selected,false);
+  applyPos(+posSlider.value);
   resize();window.addEventListener('resize',resize);
   animate();
 }
@@ -588,7 +1075,7 @@ function buildLabels(){
       b.onclick=function(){select(k,true);};
       container.appendChild(b);labelEls[k]=b;
     }
-    var SHORT={gradinata:{it:'Gradinata · 12',en:'Stair · 12'},edicola:{it:'Edicola',en:'Aedicula'},matres:{it:'Matres',en:'Matres'},iovila:{it:'Iovila',en:'Iovila'},sfingi:{it:'Sfingi',en:'Sphinxes'}};
+    var SHORT={gradinata:{it:'Gradinata · 12',en:'Stair · 12'},edicola:{it:'Edicola',en:'Aedicula'},matres:{it:'Matres',en:'Matres'},iovila:{it:'Iovila',en:'Iovila'},sfingi:{it:'Sfingi',en:'Sphinxes'},bothros:{it:'Bothros',en:'Bothros'},appia:{it:'Via Appia',en:'Via Appia'}};
     var nome=(container.clientWidth<540&&SHORT[k])?SHORT[k][lang]:PARTI[k][lang][0];
     labelEls[k].innerHTML='<i></i>'+nome;
     labelEls[k].classList.toggle('sel',k===selected);labelEls[k]._w=0;
@@ -630,25 +1117,25 @@ function updateLabels(){
 function select(k,moveCam){
   selected=k;buildParti();showScheda(k);buildLabels();
   if(highlight){scene.remove(highlight);highlight=null;}
-  if(groups[k]){
+  if(groups[k]&&k!=='appia'){
     highlight=new THREE.BoxHelper(groups[k],0x8b3c23);
     highlight.material.transparent=true;highlight.material.opacity=.55;
     scene.add(highlight);
   }
-  if(moveCam)flyTo(PARTI[k].cam,PARTI[k].tgt);
+  if(moveCam){setFreeView();flyTo(PARTI[k].cam,PARTI[k].tgt);}
 }
 function flyTo(cam,tgt){
   camAnim={t:0,fromP:camera.position.clone(),toP:new THREE.Vector3(cam[0],cam[1],cam[2]),
            fromT:controls.target.clone(),toT:new THREE.Vector3(tgt[0],tgt[1],tgt[2])};
 }
-var VISTE={fronte:[[0,7,34],[0,3.4,2]],trequarti:[[20,11,27],[0,3.2,2]],
-           sfingi:[[11,6.5,22],[2.6,4.4,9.5]],alto:[[2,42,20],[0,1,3]]};
+var VISTE={fronte:0,trequarti:1,sfingi:2,alto:7};
 document.querySelectorAll('[data-vista]').forEach(function(b){
-  b.onclick=function(){var v=VISTE[b.getAttribute('data-vista')];flyTo(v[0],v[1]);};
+  b.onclick=function(){goToPos(VISTE[b.getAttribute('data-vista')]);};
 });
 var btnRuota=document.getElementById('btn-ruota');
 btnRuota.onclick=function(){
   controls.autoRotate=!controls.autoRotate;
+  if(controls.autoRotate)setFreeView();
   btnRuota.classList.toggle('on',controls.autoRotate);
 };
 var btnTramonto=document.getElementById('btn-tramonto');
@@ -665,11 +1152,87 @@ btnTramonto.onclick=function(){
   }
 };
 
-var clock=null;
+
+/* ---------- modi: processione / sotto terra / certezza ---------- */
+function updateNota(){
+  var el=document.getElementById('nota-modo');if(!el)return;
+  var html='';
+  if(certezzaOn){
+    html='<span class="dot" style="background:#21584e"></span>'+(lang==='it'?'Attestato dalle fonti (podio, gradinata, sfingi)':'Attested in the sources (podium, stair, sphinxes)')
+      +'<span class="dot" style="background:#b98a3e"></span>'+(lang==='it'?'Ricostruzione di Koch (edicola, ara)':'Koch’s reconstruction (aedicula, altar)')
+      +'<span class="dot" style="background:#8b3c23"></span>'+(lang==='it'?'Reperti reali, collocazione ipotetica (Matres, iovila, tempio a nord)':'Real finds, hypothetical placement (Matres, iovila, northern temple)')
+      +'<span class="dot" style="background:#5b7183"></span>'+(lang==='it'?'Tracciato schematico (Via Appia)':'Schematic course (Via Appia)');
+  }else if(sottoOn){
+    html=lang==='it'
+      ?'<strong>Sotto terra.</strong> Il suolo è trasparente: fondamenta del podio, le due iovila capovolte e l’altare in tufo ritrovati nel 2008 a −3,00 metri, una Mater sepolta, cocci di terracotta e il pozzo del bothros profondo 5,28 metri. Quote schematiche.'
+      :'<strong>Underground.</strong> The ground is transparent: podium foundations, the two upside-down iovila and the tuff altar found in 2008 at −3.00 metres, a buried Mater, terracotta shards and the bothros shaft 5.28 metres deep. Depths are schematic.';
+  }else if(procOn){
+    html=lang==='it'
+      ?'<strong>La processione.</strong> Offerenti con anfore e cesti salgono i dodici scalini tra le sfingi, fino all’ara. Figura umana e proporzioni sono ipotetiche, come tutto il modello.'
+      :'<strong>The procession.</strong> Offerants with amphorae and baskets climb the twelve steps between the sphinxes, up to the altar. The human figure and proportions are hypothetical, like the whole model.';
+  }
+  el.innerHTML=html;el.classList.toggle('show',!!html);
+}
+document.getElementById('btn-proc').onclick=function(){
+  procOn=!procOn;this.classList.toggle('on',procOn);
+  if(procGroup)procGroup.visible=procOn;updateNota();
+};
+document.getElementById('btn-sotto').onclick=function(){
+  sottoOn=!sottoOn;this.classList.toggle('on',sottoOn);
+  groundMats.forEach(function(m){m.transparent=sottoOn;m.opacity=sottoOn?.16:1;m.depthWrite=!sottoOn;m.needsUpdate=true;});
+  updateNota();
+};
+var CERTEZZA={podio:0x21584e,gradinata:0x21584e,sfingi:0x21584e,edicola:0xb98a3e,ara:0xb98a3e,
+  matres:0x8b3c23,iovila:0x8b3c23,bothros:0x8b3c23,appia:0x5b7183};
+document.getElementById('btn-certezza').onclick=function(){
+  certezzaOn=!certezzaOn;this.classList.toggle('on',certezzaOn);
+  ORDER.forEach(function(k){
+    if(!groups[k])return;
+    groups[k].traverse(function(o){
+      if(!o.isMesh||o.userData.keep)return;
+      if(o.userData._orig===undefined)o.userData._orig=o.material;
+      o.material=certezzaOn
+        ?new THREE.MeshStandardMaterial({color:CERTEZZA[k],roughness:.85})
+        :o.userData._orig;
+    });
+  });
+  updateNota();
+};
+var PROC_PTS=[[-0.8,0,21.5],[-0.8,0,12.4],[-0.8,3.69,5.4],[-0.8,3.69,4.0],
+              [0.9,3.69,4.0],[0.9,3.69,5.4],[0.9,0,12.4],[0.9,0,21.5]];
+var PROC_LEN=[],PROC_TOT=0;
+for(var ppi=0;ppi<PROC_PTS.length;ppi++){
+  var pa=PROC_PTS[ppi],pb=PROC_PTS[(ppi+1)%PROC_PTS.length];
+  var pl=Math.sqrt(Math.pow(pb[0]-pa[0],2)+Math.pow(pb[1]-pa[1],2)+Math.pow(pb[2]-pa[2],2));
+  PROC_LEN.push(pl);PROC_TOT+=pl;
+}
+function procPose(fig,s,t){
+  var d=((s%1)+1)%1*PROC_TOT,i=0;
+  while(d>PROC_LEN[i]){d-=PROC_LEN[i];i=(i+1)%PROC_PTS.length;}
+  var a=PROC_PTS[i],b=PROC_PTS[(i+1)%PROC_PTS.length],f=PROC_LEN[i]?d/PROC_LEN[i]:0;
+  var bob=reduceMotion?0:Math.abs(Math.sin(t*5.2+s*40))*.05;
+  fig.position.set(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f+bob,a[2]+(b[2]-a[2])*f);
+  fig.rotation.y=Math.atan2(b[0]-a[0],b[2]-a[2]);
+  fig.rotation.z=reduceMotion?0:Math.sin(t*5.2+s*40)*.03;
+}
+
+var clock=null,lastNow=0;
 function animate(){
   requestAnimationFrame(animate);
   if(!clock)clock=new THREE.Clock();
   var t=clock.getElapsedTime();
+  var now=performance.now(),dt=lastNow?Math.min((now-lastNow)/1000,.1):0;lastNow=now;
+  if(sliderAnim){
+    sliderAnim.t+=dt/sliderAnim.dur;
+    var sk=Math.min(sliderAnim.t,1),se=1-Math.pow(1-sk,3);
+    var sv=sliderAnim.from+(sliderAnim.to-sliderAnim.from)*se;
+    posSlider.value=Math.round(sv);applyPos(sv);
+    if(sk>=1)sliderAnim=null;
+  }else if(posPlaying){
+    var pv=+posSlider.value+dt*34;
+    if(pv>=700){pv=700;stopPlay();}
+    posSlider.value=Math.round(pv);applyPos(pv);
+  }
   if(camAnim){
     camAnim.t+=.022;
     var k=Math.min(camAnim.t,1),e=1-Math.pow(1-k,3);
@@ -685,6 +1248,17 @@ function animate(){
     groups.ara.userData.light.intensity=tramonto?26:13+Math.sin(t*13)*3;
   }
   if(highlight)highlight.material.opacity=.4+Math.sin(t*3)*.2;
+  flames.forEach(function(fl,fi){
+    var fs=reduceMotion?1:1+Math.sin(t*10+fi*2.4)*.14;
+    fl.scale.set(fs,1+Math.sin(t*12+fi)*.18,fs);fl.rotation.y=t*1.6+fi;
+  });
+  if(!reduceMotion)clouds.forEach(function(cl,ci){
+    cl.position.x+=dt*(.35+ci*.07);if(cl.position.x>62)cl.position.x=-62;
+  });
+  if(procOn&&procFigs.length){
+    var base=reduceMotion?.12:t*.016;
+    procFigs.forEach(function(fig,fi){procPose(fig,base+fi/procFigs.length,t);});
+  }
   controls.update();
   renderer.render(scene,camera);
   updateLabels();
